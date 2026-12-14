@@ -1,605 +1,331 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b1d">
-<title>EZADATE | ارتباط با انتخاب تو</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#100b1d;color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-.container{width:90%;max-width:1100px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff20}
-.logo{font-size:27px;font-weight:800;letter-spacing:2px;direction:ltr;background:linear-gradient(90deg,#ff75c8,#a879ff);-webkit-background-clip:text;color:transparent}
-nav{display:flex;gap:18px}
-nav a{color:#c9bdd8;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:85px 10px 70px;background:radial-gradient(ellipse at center,#52216d55,transparent 65%)}
-.tag{display:inline-block;padding:7px 18px;border-radius:30px;border:1px solid #a879ff66;color:#e5caff;font-size:13px}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.5;margin:25px 0}
-h1 span{background:linear-gradient(90deg,#ff75c8,#a879ff);-webkit-background-clip:text;color:transparent}
-.subtitle{color:#b9aec9;font-size:17px;max-width:650px;margin:0 auto 30px}
-.btn{display:inline-block;padding:11px 24px;border-radius:12px;background:linear-gradient(110deg,#a879ff,#e66dbd);color:#160d24;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn2{display:inline-block;padding:11px 22px;border-radius:12px;border:1px solid #ffffff40;color:#fff;text-decoration:none;margin-right:8px}
-section{padding:48px 0}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:27px;margin-bottom:5px}
-.heading p{color:#b9aec9}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:linear-gradient(145deg,#241936,#171021);border:1px solid #ffffff20;border-radius:18px;padding:22px 17px;min-height:170px}
-.icon{font-size:30px;color:#e99bdc}
-.card h3{font-size:16px}
-.card p{font-size:13px;color:#b9aec9}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{padding:20px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff08}
-.feature p{color:#b9aec9;font-size:14px}
-.cta{text-align:center;padding:40px 20px;margin:40px 0 60px;border:1px solid #a879ff66;border-radius:24px;background:linear-gradient(120deg,#8d4ed522,#e66dbd12)}
-.cta p{color:#b9aec9}
-footer{border-top:1px solid #ffffff20;padding:25px 0;color:#b9aec9;font-size:12px;text-align:center}
-.auth-box{max-width:760px;margin:auto;background:linear-gradient(145deg,#241936,#171021);border:1px solid #ffffff25;border-radius:20px;padding:24px}
-.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
-.auth-tabs button{flex:1;padding:10px;border:1px solid #ffffff30;background:transparent;color:#fff;border-radius:10px;font-family:inherit;cursor:pointer}
-.auth-tabs button.active{background:#a879ff;color:#160d24;font-weight:bold}
-.field{margin:13px 0}
-.field label{display:block;color:#d9cce8;font-size:13px;margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #ffffff30;background:#100b1d;color:#fff;font-family:inherit;font-size:14px}
-.field input[type=checkbox]{width:auto;accent-color:#a879ff}
-.field select option{background:#100b1d;color:#fff}
-.auth-box .main-submit{width:100%;margin-top:12px}
-.notice{font-size:13px;color:#c9bdd8;margin-top:12px}
-.message{font-size:13px;margin-top:14px;overflow-wrap:anywhere}
-.success{color:#8ee6b0}
-.error{color:#ff9292}
-.hidden{display:none!important}
-.account-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px;color:#d9cce8;font-size:13px}
-.small-btn{padding:7px 15px;border-radius:9px;border:1px solid #ffffff40;background:transparent;color:white;font-family:inherit;cursor:pointer}
-.panel{margin-top:22px;padding:18px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff08}
-.panel h3{margin-top:0}
-.profile-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
-.user-card{padding:18px;border:1px solid #ffffff25;border-radius:15px;background:linear-gradient(145deg,#241936,#171021);overflow-wrap:anywhere}
-.user-card h4{margin:0 0 5px;color:#f1c8ff;font-size:18px}
-.user-card p{font-size:13px;color:#c9bdd8;margin:5px 0}
-.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.empty{text-align:center;color:#c9bdd8;padding:22px;grid-column:1/-1}
-.like-btn{width:100%;margin-top:12px}
-.match-title{color:#e9a6ff}
-@media(max-width:750px){nav{display:none}.cards{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.hero{padding:60px 5px}.filters{grid-template-columns:1fr}}
-@media(max-width:430px){.cards,.profile-list{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="EZADATE؛ فضایی برای آشنایی بزرگسالان با احترام، رضایت و حریم خصوصی.">
+  <title>EZADATE | آشنایی با احترام</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#100d18;--panel:#1a1525;--panel2:#211a30;--line:#382b4b;--text:#f7f1ff;--muted:#b9adc8;--pink:#f16aa8;--purple:#a98aff;--danger:#ff647c;--ok:#70d6ae;--shadow:0 18px 55px #0006}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#382044 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#21163b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;color:#160f20;background:linear-gradient(120deg,var(--pink),var(--purple));font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#30253f;color:var(--text);border:1px solid var(--line)}.danger{background:#4b202e;color:#ffdce4;border:1px solid #783346}.small{padding:6px 10px;font-size:13px}
+    header{max-width:1100px;margin:auto;padding:24px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:27px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wrap{max-width:1100px;margin:auto;padding:10px 18px 70px}.hero{padding:52px 25px 42px;text-align:center;border:1px solid var(--line);border-radius:26px;background:linear-gradient(140deg,#21172dcc,#171222ee);box-shadow:var(--shadow)}h1{font-size:clamp(30px,6vw,52px);line-height:1.4;margin:0 0 12px}.gradient{background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}.lead{max-width:720px;margin:0 auto 22px;color:var(--muted)}.pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid var(--line);background:#241c32;padding:6px 12px;border-radius:30px;color:#e8dff2;font-size:13px}
+    .section{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#191422eF;box-shadow:var(--shadow)}.section h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted)}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:linear-gradient(145deg,#241c32,#191422);border:1px solid var(--line);border-radius:16px;padding:16px}.card h3{margin:0 0 5px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:11px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple)}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.status{padding:10px 13px;border-radius:12px;background:#292039;color:#e9def7;margin:12px 0;white-space:pre-wrap}.status.error{background:#40202c;color:#ffdbe3}.status.success{background:#18372f;color:#c9ffea}.profile-card{display:flex;flex-direction:column;gap:8px}.profile-meta{color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.chat-list{display:grid;gap:8px}.chat-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#211a30;border:1px solid var(--line);border-radius:12px;padding:10px}.messages{height:300px;overflow:auto;background:#100d18;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}.bubble{max-width:85%;padding:8px 12px;border-radius:13px;background:#30243f;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#57365c;align-self:flex-end}.bubble time{display:block;color:#c9b9d8;font-size:10px}.foot{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:8px}.checkline{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px}.checkline input{width:auto;margin-top:6px}
+    @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding:35px 17px}.section{padding:16px}.header-actions{width:100%}.header-actions button{flex:1}}
+  </style>
 </head>
 <body>
-<div class="container">
 <header>
- <div class="logo">EZADATE</div>
- <nav>
-  <a href="#about">درباره ما</a>
-  <a href="#choices">نوع ارتباط</a>
-  <a href="#join">عضویت</a>
-  <a href="#discover">کشف کاربران</a>
-  <a href="#safety">امنیت</a>
- </nav>
+  <div class="brand">EZADATE</div>
+  <div class="header-actions">
+    <span id="accountLabel" class="muted">وارد نشده‌ای</span>
+    <button id="logoutBtn" class="secondary small hidden">خروج</button>
+  </div>
 </header>
+<main class="wrap">
+  <section class="hero">
+    <h1>آشنایی، با <span class="gradient">انتخاب و احترام</span></h1>
+    <p class="lead">EZADATE فضایی برای آشنایی بزرگسالان است؛ با هدف روشن، رضایت دوطرفه، مرزبندی مشخص و احترام به حریم خصوصی.</p>
+    <div class="pills"><span class="pill">۱۸ سال به بالا</span><span class="pill">رضایت دوطرفه</span><span class="pill">کنترل حریم خصوصی</span><span class="pill">گفتگو پس از تطابق</span></div>
+  </section>
 
-<main>
-<section class="hero" id="about">
- <div class="tag">✦ آشنایی با شفافیت و احترام</div>
- <h1>ارتباطی که با<br><span>انتخاب تو</span> شروع می‌شود.</h1>
- <p class="subtitle">برای آشنایی، دوستی یا رابطه‌ای جدی‌تر؛ خواسته‌ات را روشن بیان کن و با افرادی آشنا شو که نگاه نزدیک‌تری به تو دارند.</p>
- <a href="#join" class="btn">ثبت‌نام و عضویت</a>
- <a href="#safety" class="btn2">اصول ما</a>
- <p style="font-size:12px;color:#d9cce8;margin-top:20px">ویژه افراد ۱۸ سال به بالا</p>
-</section>
+  <section id="authSection" class="section">
+    <h2>ورود یا ساخت حساب</h2>
+    <div class="form-grid">
+      <div class="field"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۶ نویسه"></div>
+    </div>
+    <div class="row" style="margin-top:13px"><button id="signupBtn">ساخت حساب</button><button id="loginBtn" class="secondary">ورود</button><button id="resetBtn" class="secondary">فراموشی رمز</button></div>
+    <p class="notice">برای ساخت حساب از ایمیل معتبر استفاده کن. ممکن است برای تأیید ایمیل، پیام تأیید دریافت کنی.</p>
+    <div id="authStatus" class="status hidden"></div>
+  </section>
 
-<section id="join">
- <div class="heading">
-  <h2>به EZADATE بپیوند</h2>
-  <p>برای شروع، حساب کاربری بساز یا وارد حساب خودت شو.</p>
- </div>
- <div class="auth-box">
-  <div id="authForms">
-   <div class="auth-tabs">
-    <button type="button" id="signupTab" class="active">ثبت‌نام</button>
-    <button type="button" id="loginTab">ورود</button>
-   </div>
-   <form id="signupForm">
-    <div class="field">
-     <label for="signupEmail">ایمیل</label>
-     <input id="signupEmail" type="email" autocomplete="email" required placeholder="name@example.com">
-    </div>
-    <div class="field">
-     <label for="signupPassword">رمز عبور (حداقل ۸ کاراکتر)</label>
-     <input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
-    </div>
-    <div class="field">
-     <label><input id="ageConfirm" type="checkbox" required> تأیید می‌کنم حداقل ۱۸ سال دارم.</label>
-    </div>
-    <div class="field">
-     <label><input id="termsConfirm" type="checkbox" required> قوانین و ضرورت رضایت دوطرفه را می‌پذیرم.</label>
-    </div>
-    <button class="btn main-submit" type="submit">ساخت حساب کاربری</button>
-   </form>
-   <form id="loginForm" class="hidden">
-    <div class="field">
-     <label for="loginEmail">ایمیل</label>
-     <input id="loginEmail" type="email" autocomplete="email" required>
-    </div>
-    <div class="field">
-     <label for="loginPassword">رمز عبور</label>
-     <input id="loginPassword" type="password" autocomplete="current-password" required>
-    </div>
-    <button class="btn main-submit" type="submit">ورود به حساب</button>
-   </form>
-  </div>
+  <section id="appSection" class="hidden">
+    <section class="section">
+      <h2>پروفایل من</h2>
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field"><label for="displayName">نام نمایشی</label><input id="displayName" maxlength="50" required></div>
+          <div class="field"><label for="birthDate">تاریخ تولد</label><input id="birthDate" type="date" required></div>
+          <div class="field"><label for="country">کشور</label><input id="country" maxlength="60" placeholder="مثلاً ایران"></div>
+          <div class="field"><label for="city">شهر</label><input id="city" maxlength="60" placeholder="مثلاً تهران"></div>
+          <div class="field"><label for="gender">جنسیت (اختیاری)</label><select id="gender"><option value="">ترجیح می‌دهم نگویم</option><option value="woman">زن</option><option value="man">مرد</option><option value="other">سایر</option></select></div>
+          <div class="field"><label for="goal">هدف آشنایی</label><select id="goal" required><option value="romantic">رابطه عاشقانه</option><option value="fwb">دوستی با مزایای صمیمانه</option><option value="sex_partner">پارتنر جنسی</option><option value="friendship">دوستی و گفتگو</option></select></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="bio">درباره من</label><textarea id="bio" maxlength="500" placeholder="کمی درباره خودت بنویس..."></textarea></div>
+        <div class="row" style="margin-top:12px"><button type="submit">ذخیره پروفایل</button><label class="checkline"><input id="visibleToggle" type="checkbox"> پروفایلم برای کاربران واردشده قابل مشاهده باشد.</label></div>
+      </form>
+      <div id="profileStatus" class="status hidden"></div>
+      <p class="notice">تاریخ تولد برای محاسبه سن استفاده می‌شود و در کارت عمومی نمایش داده نمی‌شود. این فرم به‌تنهایی احراز هویت یا تأیید واقعی سن محسوب نمی‌شود.</p>
+    </section>
 
-  <div id="profileArea" class="hidden">
-   <div class="account-bar">
-    <span id="accountEmail"></span>
-    <button type="button" class="small-btn" id="logoutBtn">خروج</button>
-   </div>
-   <h3>پروفایل من</h3>
-   <p class="notice">اطلاعات پروفایلت را تکمیل کن. نمایش آن فقط با اجازه خودت فعال می‌شود.</p>
-   <form id="profileForm">
-    <div class="field">
-     <label for="displayName">نام نمایشی</label>
-     <input id="displayName" maxlength="40" required>
-    </div>
-    <div class="field">
-     <label for="birthDate">تاریخ تولد</label>
-     <input id="birthDate" type="date" required>
-    </div>
-    <div class="field">
-     <label for="country">کشور</label>
-     <input id="country" maxlength="80">
-    </div>
-    <div class="field">
-     <label for="city">شهر</label>
-     <input id="city" maxlength="80">
-    </div>
-    <div class="field">
-     <label for="gender">جنسیت (اختیاری)</label>
-     <select id="gender">
-      <option value="">ترجیح می‌دهم نگویم</option>
-      <option value="woman">زن</option>
-      <option value="man">مرد</option>
-      <option value="other">سایر</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="relationshipGoal">نوع ارتباط موردنظر</label>
-     <select id="relationshipGoal" required>
-      <option value="">انتخاب کن</option>
-      <option value="romantic">رابطه عاشقانه</option>
-      <option value="fwb">دوستی با مزایای صمیمانه (FWB)</option>
-      <option value="sex_partner">پارتنر جنسی</option>
-      <option value="friendship">دوستی و گفتگو</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="bio">معرفی کوتاه (اختیاری)</label>
-     <textarea id="bio" maxlength="500" rows="3"></textarea>
-    </div>
-    <button class="btn main-submit" type="submit">ذخیره پروفایل</button>
-   </form>
+    <section class="section">
+      <h2>کشف افراد</h2>
+      <div class="form-grid">
+        <div class="field"><label for="filterCity">شهر</label><input id="filterCity" placeholder="همه شهرها"></div>
+        <div class="field"><label for="filterGoal">هدف آشنایی</label><select id="filterGoal"><option value="">همه هدف‌ها</option><option value="romantic">رابطه عاشقانه</option><option value="fwb">دوستی با مزایای صمیمانه</option><option value="sex_partner">پارتنر جنسی</option><option value="friendship">دوستی و گفتگو</option></select></div>
+        <div class="field"><label for="filterGender">جنسیت</label><select id="filterGender"><option value="">همه</option><option value="woman">زن</option><option value="man">مرد</option><option value="other">سایر</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button id="discoverBtn">جست‌وجو</button><span class="muted" id="discoverCount"></span></div>
+      <div id="discoverStatus" class="status hidden"></div>
+      <div id="profilesGrid" class="grid" style="margin-top:14px"></div>
+    </section>
 
-   <div id="visibilityArea" class="panel hidden">
-    <h3>تنظیم حریم خصوصی</h3>
-    <div class="field">
-     <label><input type="checkbox" id="profileVisibility"> اجازه می‌دهم پروفایلم برای کاربران دیگر نمایش داده شود.</label>
-    </div>
-    <p class="notice" id="visibilityStatus">پروفایل فعلاً خصوصی است.</p>
-    <button type="button" class="small-btn" id="saveVisibility">ذخیره تنظیم نمایش</button>
-   </div>
-  </div>
-  <div id="authMessage" class="message" role="status" aria-live="polite"></div>
- </div>
-</section>
+    <section class="section">
+      <h2>تطابق‌های دوطرفه</h2>
+      <p class="muted">وقتی هر دو نفر یکدیگر را پسندیده باشند، امکان شروع گفتگو فراهم می‌شود.</p>
+      <div id="matchesList" class="grid"></div>
+      <div id="matchesStatus" class="status hidden"></div>
+    </section>
 
-<section id="discover">
- <div class="heading">
-  <h2>کشف کاربران EZADATE</h2>
-  <p>پروفایل افرادی را ببین که اجازه نمایش داده‌اند.</p>
- </div>
- <div class="auth-box">
-  <p class="notice" id="discoverNotice">برای دیدن پروفایل‌ها ابتدا وارد حساب کاربری شو.</p>
-  <div id="discoverArea" class="hidden">
-   <div class="filters">
-    <div class="field">
-     <label for="filterCity">شهر</label>
-     <input id="filterCity" placeholder="نام شهر">
-    </div>
-    <div class="field">
-     <label for="filterGoal">نوع ارتباط</label>
-     <select id="filterGoal">
-      <option value="">همه موارد</option>
-      <option value="romantic">رابطه عاشقانه</option>
-      <option value="fwb">FWB</option>
-      <option value="sex_partner">پارتنر جنسی</option>
-      <option value="friendship">دوستی و گفتگو</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="filterGender">جنسیت</label>
-     <select id="filterGender">
-      <option value="">همه</option>
-      <option value="woman">زن</option>
-      <option value="man">مرد</option>
-      <option value="other">سایر</option>
-     </select>
-    </div>
-   </div>
-   <button type="button" class="btn" id="searchProfiles">جست‌وجوی کاربران</button>
-   <div id="profileResults" class="profile-list"></div>
-   <div class="panel">
-    <h3 class="match-title">💜 تطابق‌های دوطرفه من</h3>
-    <div id="myMatches" class="profile-list">
-     <p class="empty">هنوز تطابقی نداری.</p>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
+    <section class="section">
+      <h2>گفتگوها</h2>
+      <div id="conversationsList" class="chat-list"></div>
+      <div id="chatPanel" class="hidden" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between"><h3 id="chatTitle">گفتگو</h3><button id="closeChatBtn" class="secondary small">بستن</button></div>
+        <div id="messagesBox" class="messages" aria-live="polite"></div>
+        <form id="messageForm" class="row" style="margin-top:10px;align-items:stretch">
+          <input id="messageInput" maxlength="3000" placeholder="پیامت را بنویس..." required style="flex:1;min-width:0">
+          <button type="submit">ارسال</button>
+        </form>
+        <div id="chatStatus" class="status hidden"></div>
+      </div>
+    </section>
 
-<section id="choices">
- <div class="heading">
-  <h2>دنبال چه نوع ارتباطی هستی؟</h2>
-  <p>از ابتدا روشن و صادقانه انتخاب کن.</p>
- </div>
- <div class="cards">
-  <div class="card"><div class="icon">♡</div><h3>رابطه عاشقانه</h3><p>برای آشنایی عاطفی و ساختن یک رابطه عاشقانه.</p></div>
-  <div class="card"><div class="icon">✧</div><h3>دوستی با مزایای صمیمانه</h3><p>دوستی همراه با صمیمیت جنسی، بدون الزام به رابطه عاشقانه و با توافق دوطرف.</p></div>
-  <div class="card"><div class="icon">🔥</div><h3>پارتنر جنسی</h3><p>رابطه جنسی توافقی، بدون الزام به رابطه عاطفی.</p></div>
-  <div class="card"><div class="icon">☕</div><h3>دوستی و گفتگو</h3><p>برای آشنایی، هم‌صحبتی و پیدا کردن دوستان جدید.</p></div>
- </div>
-</section>
+    <section class="section">
+      <h2>مسدودشده‌ها</h2>
+      <div id="blocksList" class="chat-list"></div>
+      <button id="refreshBlocksBtn" class="secondary small" style="margin-top:10px">به‌روزرسانی فهرست</button>
+    </section>
+  </section>
 
-<section id="safety">
- <div class="heading">
-  <h2>اعتماد از احترام شروع می‌شود</h2>
-  <p>انتخاب آزادانه، رضایت دوطرفه و حریم خصوصی.</p>
- </div>
- <div class="features">
-  <div class="feature"><h3>۱۸ سال به بالا</h3><p>عضویت این پلتفرم برای بزرگسالان در نظر گرفته شده است.</p></div>
-  <div class="feature"><h3>رضایت دوطرفه</h3><p>هر ارتباطی باید با خواست و رضایت روشن هر دو نفر باشد.</p></div>
-  <div class="feature"><h3>حریم خصوصی</h3><p>به اطلاعات شخصی و مرزهای دیگران احترام بگذار.</p></div>
- </div>
-</section>
-
-<div class="cta">
- <h2>آماده یک آشنایی تازه‌ای؟</h2>
- <p>با ساخت حساب کاربری، قدم اول را بردار.</p>
- <a href="#join" class="btn">ثبت‌نام</a>
-</div>
+  <section class="section">
+    <h2>چهار مسیر آشنایی</h2>
+    <div class="grid">
+      <article class="card"><h3>رابطه عاشقانه</h3><p class="muted">برای افرادی که به دنبال ارتباط عاطفی و عاشقانه هستند.</p></article>
+      <article class="card"><h3>دوستی با مزایای صمیمانه</h3><p class="muted">برای ارتباطی دوستانه و صمیمانه با توافق و مرزبندی روشن.</p></article>
+      <article class="card"><h3>پارتنر جنسی</h3><p class="muted">برای رابطه‌ای با رضایت روشن و بدون الزام به رابطه عاشقانه.</p></article>
+      <article class="card"><h3>دوستی و گفتگو</h3><p class="muted">برای آشنایی دوستانه، گفتگو و پیدا کردن همراه.</p></article>
+    </div>
+  </section>
+  <section class="section"><h2>امنیت و احترام</h2><p class="muted">هرگونه ارتباط باید با رضایت آزادانه و دوطرفه باشد. اطلاعات خصوصی، نشانی دقیق، مدارک هویتی و اطلاعات مالی خود را در پروفایل یا گفتگو منتشر نکن. در صورت رفتار نامناسب، کاربر را مسدود و گزارش کن. مسدودسازی در این نسخه دسترسی به کشف و گفتگو را محدود می‌کند.</p></section>
+  <footer class="foot">EZADATE © <span id="yearNow"></span> — ارتباط سالم با احترام به انتخاب و حریم خصوصی</footer>
 </main>
-<footer>© 2026 EZADATE — ارتباط محترمانه، انتخاب آگاهانه · ۱۸+</footer>
-</div>
 
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'https://ndfkhnahznzhnvfffgmt.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_6pWyhymyysYrL--iZu02zA_jN9Tj493';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const $ = id => document.getElementById(id);
-const message = $('authMessage');
-
-const goalLabels = {
- romantic:'رابطه عاشقانه',
- fwb:'دوستی با مزایای صمیمانه (FWB)',
- sex_partner:'پارتنر جنسی',
- friendship:'دوستی و گفتگو'
-};
-const genderLabels = {woman:'زن',man:'مرد',other:'سایر'};
-
-function showMessage(text,type=''){
- message.textContent=text;
- message.className='message '+type;
-}
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-function setTab(tab){
- const signup=tab==='signup';
- $('signupForm').classList.toggle('hidden',!signup);
- $('loginForm').classList.toggle('hidden',signup);
- $('signupTab').classList.toggle('active',signup);
- $('loginTab').classList.toggle('active',!signup);
- showMessage('');
-}
-$('signupTab').addEventListener('click',()=>setTab('signup'));
-$('loginTab').addEventListener('click',()=>setTab('login'));
-
-function calculateAge(dateString){
- const birth=new Date(dateString+'T00:00:00');
- const today=new Date();
- let age=today.getFullYear()-birth.getFullYear();
- if(today.getMonth()<birth.getMonth()||
- (today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate())) age--;
- return age;
-}
-function updateVisibilityText(visible){
- $('visibilityStatus').textContent=visible
- ?'پروفایل تو برای کاربران واردشده قابل مشاهده است.'
- :'پروفایل فعلاً خصوصی است.';
-}
-
-async function loadMyProfile(user){
- const {data:profile,error}=await supabase.from('profiles')
- .select('*').eq('id',user.id).maybeSingle();
-
- if(error){
-  showMessage('خطا در بررسی پروفایل: '+error.message,'error');
-  return null;
- }
- if(profile){
-  $('profileForm').classList.add('hidden');
-  $('visibilityArea').classList.remove('hidden');
-  $('displayName').value=profile.display_name||'';
-  $('birthDate').value=profile.birth_date||'';
-  $('country').value=profile.country||'';
-  $('city').value=profile.city||'';
-  $('gender').value=profile.gender||'';
-  $('relationshipGoal').value=profile.relationship_goal||'';
-  $('bio').value=profile.bio||'';
-  $('profileVisibility').checked=!!profile.is_visible;
-  updateVisibilityText(!!profile.is_visible);
- }else{
-  $('profileForm').classList.remove('hidden');
-  $('visibilityArea').classList.add('hidden');
- }
- return profile;
-}
-
-async function refreshAccount(){
- const {data:{user},error}=await supabase.auth.getUser();
- if(error){showMessage(error.message,'error');return;}
-
- if(!user){
-  $('authForms').classList.remove('hidden');
-  $('profileArea').classList.add('hidden');
-  $('discoverArea').classList.add('hidden');
-  $('discoverNotice').classList.remove('hidden');
-  return;
- }
-
- $('authForms').classList.add('hidden');
- $('profileArea').classList.remove('hidden');
- $('accountEmail').textContent=user.email||'حساب کاربری';
- await loadMyProfile(user);
- $('discoverArea').classList.remove('hidden');
- $('discoverNotice').classList.add('hidden');
- await searchProfiles();
- await loadMatches();
-}
-
-$('signupForm').addEventListener('submit',async e=>{
- e.preventDefault();
- showMessage('در حال ساخت حساب...');
- const {data,error}=await supabase.auth.signUp({
-  email:$('signupEmail').value.trim(),
-  password:$('signupPassword').value
- });
- if(error){showMessage(error.message,'error');return;}
- if(data.session){
-  showMessage('حساب ساخته شد. پروفایلت را تکمیل کن.','success');
-  await refreshAccount();
- }else{
-  showMessage('حساب ساخته شد. ایمیلت را تأیید کن، سپس وارد شو.','success');
- }
-});
-
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- showMessage('در حال ورود...');
- const {error}=await supabase.auth.signInWithPassword({
-  email:$('loginEmail').value.trim(),
-  password:$('loginPassword').value
- });
- if(error){showMessage(error.message,'error');return;}
- showMessage('با موفقیت وارد شدی.','success');
- await refreshAccount();
-});
-
-$('profileForm').addEventListener('submit',async e=>{
- e.preventDefault();
- showMessage('در حال ذخیره پروفایل...');
- const {data:{user}}=await supabase.auth.getUser();
- if(!user){showMessage('ابتدا وارد حساب شو.','error');return;}
-
- const birthDate=$('birthDate').value;
- if(!birthDate||calculateAge(birthDate)<18){
-  showMessage('عضویت فقط برای افراد ۱۸ سال به بالا مجاز است.','error');return;
- }
- if(calculateAge(birthDate)>120){
-  showMessage('تاریخ تولد معتبر نیست.','error');return;
- }
-
- const profileData={
-  id:user.id,
-  display_name:$('displayName').value.trim(),
-  birth_date:birthDate,
-  country:$('country').value.trim()||null,
-  city:$('city').value.trim()||null,
-  gender:$('gender').value||null,
-  relationship_goal:$('relationshipGoal').value,
-  bio:$('bio').value.trim()||null
- };
-
- const {error}=await supabase.from('profiles').insert(profileData);
- if(error){showMessage('ذخیره ناموفق بود: '+error.message,'error');return;}
- showMessage('پروفایلت با موفقیت ذخیره شد!','success');
- await refreshAccount();
-});
-
-$('saveVisibility').addEventListener('click',async()=>{
- const {data:{user}}=await supabase.auth.getUser();
- if(!user){showMessage('ابتدا وارد حساب شو.','error');return;}
-
- const visible=$('profileVisibility').checked;
- $('saveVisibility').disabled=true;
- const {error}=await supabase.from('profiles')
- .update({is_visible:visible}).eq('id',user.id);
- $('saveVisibility').disabled=false;
-
- if(error){showMessage('ذخیره تنظیم نمایش ناموفق بود: '+error.message,'error');return;}
- updateVisibilityText(visible);
- showMessage(visible?'نمایش پروفایل فعال شد.':'پروفایل خصوصی شد.','success');
- await searchProfiles();
-});
-
-async function searchProfiles(){
- const {data:{user}}=await supabase.auth.getUser();
- if(!user)return;
-
- const city=$('filterCity').value.trim();
- const goal=$('filterGoal').value;
- const gender=$('filterGender').value;
-
- let query=supabase.from('discoverable_profiles')
- .select('id,display_name,age,country,city,bio,gender,relationship_goal')
- .neq('id',user.id).limit(50);
-
- if(city)query=query.ilike('city','%'+city+'%');
- if(goal)query=query.eq('relationship_goal',goal);
- if(gender)query=query.eq('gender',gender);
-
- $('profileResults').innerHTML='<div class="empty">در حال جست‌وجو...</div>';
- const {data,error}=await query;
-
- if(error){
-  $('profileResults').innerHTML='<div class="empty">خطا در دریافت پروفایل‌ها: '+escapeHTML(error.message)+'</div>';
-  return;
- }
- await renderProfiles(data||[]);
-}
-
-async function renderProfiles(profiles){
- const results=$('profileResults');
- if(!profiles.length){
-  results.innerHTML='<div class="empty">فعلاً پروفایل قابل نمایشی پیدا نشد.</div>';
-  return;
- }
-
- const {data:{user}}=await supabase.auth.getUser();
- if(!user)return;
-
- const {data:sentLikes}=await supabase.from('likes')
- .select('receiver_id').eq('sender_id',user.id);
- const liked=new Set((sentLikes||[]).map(x=>x.receiver_id));
-
- results.innerHTML=profiles.map(p=>`
-  <article class="user-card">
-   <h4>${escapeHTML(p.display_name)}</h4>
-   <p>سن: ${escapeHTML(p.age)} سال</p>
-   <p>شهر: ${escapeHTML(p.city||'اعلام نشده')}</p>
-   <p>کشور: ${escapeHTML(p.country||'اعلام نشده')}</p>
-   <p>جنسیت: ${escapeHTML(genderLabels[p.gender]||'اعلام نشده')}</p>
-   <p>نوع ارتباط: ${escapeHTML(goalLabels[p.relationship_goal]||'اعلام نشده')}</p>
-   <p>${escapeHTML(p.bio||'توضیحی ثبت نشده است.')}</p>
-   <button class="btn like-btn" data-user-id="${escapeHTML(p.id)}" ${liked.has(p.id)?'disabled':''}>
-    ${liked.has(p.id)?'❤️ لایک شده':'❤️ لایک'}
-   </button>
-  </article>
- `).join('');
-
- results.querySelectorAll('.like-btn').forEach(button=>{
-  button.addEventListener('click',()=>sendLike(button.dataset.userId,button));
- });
-}
-
-async function sendLike(receiverId,button){
- const {data:{user}}=await supabase.auth.getUser();
- if(!user){showMessage('ابتدا وارد حساب شو.','error');return;}
- if(receiverId===user.id)return;
-
- button.disabled=true;
- const {error}=await supabase.from('likes').insert({
-  sender_id:user.id,
-  receiver_id:receiverId
- });
-
- if(error){
-  button.disabled=false;
-  if(error.code==='23505'){
-   button.textContent='❤️ لایک شده';
-   button.disabled=true;
-   showMessage('قبلاً این کاربر را لایک کرده‌ای.','error');
-  }else{
-   showMessage('خطا در ثبت لایک: '+error.message,'error');
+<script>
+(() => {
+  const SUPABASE_URL = 'https://ndfkhnahznzhnvfffgmt.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_6pWyhymyysYrL--iZu02zA_jN9Tj493';
+  const { createClient } = window.supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let currentUser = null;
+  let activeConversation = null;
+  let activeChatPartner = null;
+  let messageChannel = null;
+  let myProfile = null;
+  const $ = id => document.getElementById(id);
+  const goalNames = {romantic:'رابطه عاشقانه',fwb:'دوستی با مزایای صمیمانه',sex_partner:'پارتنر جنسی',friendship:'دوستی و گفتگو'};
+  const genderNames = {woman:'زن',man:'مرد',other:'سایر'};
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function showStatus(id, message, type='') { const el=$(id); el.textContent=message; el.className='status'+(type?' '+type:''); el.classList.remove('hidden'); }
+  function hideStatus(id) { $(id).classList.add('hidden'); }
+  function errText(error) { return error?.message || 'خطای نامشخص رخ داد.'; }
+  function setLoggedIn(user) {
+    currentUser=user||null;
+    $('accountLabel').textContent=user ? user.email : 'وارد نشده‌ای';
+    $('logoutBtn').classList.toggle('hidden',!user);
+    $('authSection').classList.toggle('hidden',!!user);
+    $('appSection').classList.toggle('hidden',!user);
   }
-  return;
- }
+  function isAdult(dateString) {
+    if(!dateString) return false;
+    const d=new Date(dateString+'T00:00:00');
+    if(Number.isNaN(d.getTime())) return false;
+    const today=new Date(); let age=today.getFullYear()-d.getFullYear();
+    const beforeBirthday=today.getMonth()<d.getMonth() || (today.getMonth()===d.getMonth() && today.getDate()<d.getDate());
+    if(beforeBirthday) age--;
+    return age>=18;
+  }
+  async function loadProfile() {
+    if(!currentUser) return;
+    const {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+    if(error) throw error;
+    myProfile=data;
+    if(data){
+      $('displayName').value=data.display_name||''; $('birthDate').value=data.birth_date||'';
+      $('country').value=data.country||''; $('city').value=data.city||'';
+      $('gender').value=data.gender||''; $('goal').value=data.relationship_goal||'romantic';
+      $('bio').value=data.bio||''; $('visibleToggle').checked=!!data.is_visible;
+    }
+  }
+  async function refreshAll() {
+    if(!currentUser) return;
+    try { await loadProfile(); await loadMatches(); await loadConversations(); await loadBlocks(); }
+    catch(e){ console.error(e); showStatus('profileStatus','خطا در دریافت اطلاعات: '+errText(e),'error'); }
+  }
+  async function signUp() {
+    const email=$('authEmail').value.trim(), password=$('authPassword').value;
+    if(!email||password.length<6){showStatus('authStatus','ایمیل معتبر و رمز عبور حداقل ۶ نویسه وارد کن.','error');return;}
+    const {data,error}=await db.auth.signUp({email,password});
+    if(error){showStatus('authStatus',errText(error),'error');return;}
+    showStatus('authStatus',data.session?'حساب ساخته شد و وارد شدی.':'حساب ساخته شد. ایمیلت را برای تأیید بررسی کن؛ سپس وارد شو.','success');
+  }
+  async function signIn() {
+    const email=$('authEmail').value.trim(), password=$('authPassword').value;
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error) showStatus('authStatus',errText(error),'error'); else hideStatus('authStatus');
+  }
+  async function resetPassword() {
+    const email=$('authEmail').value.trim();
+    if(!email){showStatus('authStatus','ابتدا ایمیلت را وارد کن.','error');return;}
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(error) showStatus('authStatus',errText(error),'error'); else showStatus('authStatus','اگر این ایمیل در سامانه ثبت شده باشد، لینک بازیابی برایش ارسال می‌شود.','success');
+  }
+  async function saveProfile(event) {
+    event.preventDefault();
+    if(!currentUser) return;
+    const birth=$('birthDate').value;
+    if(!isAdult(birth)){showStatus('profileStatus','برای استفاده از EZADATE باید حداقل ۱۸ سال داشته باشی.','error');return;}
+    const payload={id:currentUser.id,display_name:$('displayName').value.trim(),birth_date:birth,country:$('country').value.trim()||null,city:$('city').value.trim()||null,gender:$('gender').value||null,relationship_goal:$('goal').value,bio:$('bio').value.trim()||null,is_visible:$('visibleToggle').checked,updated_at:new Date().toISOString()};
+    if(!payload.display_name){showStatus('profileStatus','نام نمایشی را وارد کن.','error');return;}
+    const {error}=await db.from('profiles').upsert(payload,{onConflict:'id'});
+    if(error){showStatus('profileStatus','ذخیره نشد: '+errText(error),'error');return;}
+    myProfile=payload; showStatus('profileStatus','پروفایل با موفقیت ذخیره شد.','success');
+    await loadMatches(); await loadConversations();
+  }
+  async function discover() {
+    if(!currentUser) return;
+    $('profilesGrid').innerHTML=''; $('discoverCount').textContent=''; hideStatus('discoverStatus');
+    let query=db.from('discoverable_profiles').select('id,display_name,age,country,city,bio,gender,relationship_goal').neq('id',currentUser.id).limit(50);
+    const city=$('filterCity').value.trim(), goal=$('filterGoal').value, gender=$('filterGender').value;
+    if(city) query=query.ilike('city','%'+city+'%'); if(goal) query=query.eq('relationship_goal',goal); if(gender) query=query.eq('gender',gender);
+    const {data,error}=await query;
+    if(error){showStatus('discoverStatus','جست‌وجو انجام نشد: '+errText(error),'error');return;}
+    $('discoverCount').textContent=(data?.length||0)+' پروفایل';
+    if(!data?.length){showStatus('discoverStatus','فعلاً پروفایل قابل نمایشی پیدا نشد.','');return;}
+    const {data:myLikes,error:likeErr}=await db.from('likes').select('receiver_id').eq('sender_id',currentUser.id);
+    if(likeErr){showStatus('discoverStatus','خطا در دریافت پسندها: '+errText(likeErr),'error');return;}
+    const liked=new Set((myLikes||[]).map(x=>x.receiver_id));
+    $('profilesGrid').innerHTML=data.map(p=>`<article class="card profile-card"><div><h3>${esc(p.display_name)}, ${esc(p.age)}</h3><div class="profile-meta">${esc([p.city,p.country].filter(Boolean).join('، ')||'مکان ثبت نشده')} · ${esc(genderNames[p.gender]||'')} </div><div class="pill" style="display:inline-block;margin-top:7px">${esc(goalNames[p.relationship_goal]||'')}</div><p>${esc(p.bio||'هنوز توضیحی ننوشته است.')}</p></div><div class="profile-actions"><button class="small like-btn" data-id="${esc(p.id)}" ${liked.has(p.id)?'disabled':''}>${liked.has(p.id)?'پسندیده‌ای':'پسندیدن'}</button><button class="small secondary report-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">گزارش</button><button class="small danger block-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">مسدودکردن</button></div></article>`).join('');
+    $('profilesGrid').querySelectorAll('.like-btn').forEach(b=>b.addEventListener('click',()=>sendLike(b.dataset.id,b)));
+    $('profilesGrid').querySelectorAll('.report-btn').forEach(b=>b.addEventListener('click',()=>reportUser(b.dataset.id,b.dataset.name)));
+    $('profilesGrid').querySelectorAll('.block-btn').forEach(b=>b.addEventListener('click',()=>blockUser(b.dataset.id,b.dataset.name)));
+  }
+  async function sendLike(receiverId,button) {
+    const {error}=await db.from('likes').insert({sender_id:currentUser.id,receiver_id:receiverId});
+    if(error){alert('ثبت پسند انجام نشد: '+errText(error));return;}
+    button.disabled=true;button.textContent='پسندیده‌ای'; await loadMatches(); await discover();
+  }
+  async function getMutualIds() {
+    const {data,error}=await db.from('likes').select('sender_id,receiver_id').or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+    if(error) throw error;
+    const sent=new Set((data||[]).filter(x=>x.sender_id===currentUser.id).map(x=>x.receiver_id));
+    const received=new Set((data||[]).filter(x=>x.receiver_id===currentUser.id).map(x=>x.sender_id));
+    return [...sent].filter(id=>received.has(id));
+  }
+  async function loadMatches() {
+    if(!currentUser) return;
+    try {
+      const ids=await getMutualIds();
+      if(!ids.length){$('matchesList').innerHTML='';showStatus('matchesStatus','هنوز تطابق دوطرفه‌ای نداری.');return;}
+      const {data,error}=await db.from('discoverable_profiles').select('id,display_name,age,city,relationship_goal').in('id',ids);
+      if(error) throw error;
+      $('matchesList').innerHTML=(data||[]).map(p=>`<article class="card"><h3>${esc(p.display_name)}${p.age?`, ${esc(p.age)}`:''}</h3><p class="profile-meta">${esc(p.city||'')} · ${esc(goalNames[p.relationship_goal]||'')}</p><button class="small open-chat-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">شروع گفتگو</button></article>`).join('');
+      $('matchesList').querySelectorAll('.open-chat-btn').forEach(b=>b.addEventListener('click',()=>openOrCreateConversation(b.dataset.id,b.dataset.name)));
+      hideStatus('matchesStatus');
+    } catch(e){showStatus('matchesStatus','خطا در دریافت تطابق‌ها: '+errText(e),'error');}
+  }
+  function orderedPair(a,b){return a<b?[a,b]:[b,a];}
+  async function openOrCreateConversation(partnerId,partnerName) {
+    const [u1,u2]=orderedPair(currentUser.id,partnerId);
+    let {data,error}=await db.from('conversations').select('*').eq('user1_id',u1).eq('user2_id',u2).maybeSingle();
+    if(error){showStatus('matchesStatus','خطا در دریافت گفتگو: '+errText(error),'error');return;}
+    if(!data){const result=await db.from('conversations').insert({user1_id:u1,user2_id:u2}).select().single();data=result.data;error=result.error;}
+    if(error){showStatus('matchesStatus','ساخت گفتگو ممکن نشد: '+errText(error),'error');return;}
+    await loadConversations(); await openChat(data,partnerName,partnerId);
+  }
+  async function loadConversations() {
+    if(!currentUser) return;
+    const {data,error}=await db.from('conversations').select('*').or(`user1_id.eq.${currentUser.id},user2_id.eq.${currentUser.id}`).order('created_at',{ascending:false});
+    if(error){$('conversationsList').innerHTML='';showStatus('matchesStatus','گفتگوها بارگذاری نشدند: '+errText(error),'error');return;}
+    const list=data||[];
+    if(!list.length){$('conversationsList').innerHTML='<p class="muted">هنوز گفتگویی نداری. بعد از تطابق دوطرفه می‌توانی گفتگو را شروع کنی.</p>';return;}
+    const partnerIds=list.map(c=>c.user1_id===currentUser.id?c.user2_id:c.user1_id);
+    const {data:people,error:peopleError}=await db.from('discoverable_profiles').select('id,display_name').in('id',partnerIds);
+    if(peopleError){showStatus('matchesStatus','نام کاربران گفتگو دریافت نشد: '+errText(peopleError),'error');return;}
+    const names=new Map((people||[]).map(p=>[p.id,p.display_name]));
+    $('conversationsList').innerHTML=list.map(c=>{const pid=c.user1_id===currentUser.id?c.user2_id:c.user1_id;return `<div class="chat-item"><span>${esc(names.get(pid)||'کاربر')}</span><button class="small open-existing-chat" data-id="${esc(c.id)}" data-partner="${esc(pid)}" data-name="${esc(names.get(pid)||'کاربر')}">بازکردن</button></div>`;}).join('');
+    $('conversationsList').querySelectorAll('.open-existing-chat').forEach(b=>b.addEventListener('click',()=>openChat({id:b.dataset.id},b.dataset.name,b.dataset.partner)));
+  }
+  async function openChat(conversation,name,partnerId) {
+    activeConversation=conversation;activeChatPartner=partnerId;
+    $('chatTitle').textContent='گفتگو با '+name; $('chatPanel').classList.remove('hidden');hideStatus('chatStatus');
+    await loadMessages();
+    if(messageChannel){await db.removeChannel(messageChannel);messageChannel=null;}
+    messageChannel=db.channel('messages-'+conversation.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversation.id},payload=>appendMessage(payload.new)).subscribe();
+  }
+  function appendMessage(m) {
+    const box=$('messagesBox');if(box.querySelector(`[data-message-id="${m.id}"]`))return;
+    const div=document.createElement('div');div.className='bubble'+(m.sender_id===currentUser.id?' mine':'');div.dataset.messageId=m.id;
+    const body=document.createElement('div');body.textContent=m.content;
+    const time=document.createElement('time');time.textContent=new Date(m.created_at).toLocaleString('fa-IR');
+    div.append(body,time);box.append(div);box.scrollTop=box.scrollHeight;
+  }
+  async function loadMessages() {
+    const {data,error}=await db.from('messages').select('id,conversation_id,sender_id,content,created_at').eq('conversation_id',activeConversation.id).order('created_at',{ascending:true}).limit(200);
+    if(error){showStatus('chatStatus','پیام‌ها بارگذاری نشدند: '+errText(error),'error');return;}
+    $('messagesBox').innerHTML='';(data||[]).forEach(appendMessage);$('messagesBox').scrollTop=$('messagesBox').scrollHeight;
+  }
+  async function sendMessage(event) {
+    event.preventDefault();if(!activeConversation||!currentUser)return;
+    const content=$('messageInput').value.trim();if(!content)return;
+    const {error}=await db.from('messages').insert({conversation_id:activeConversation.id,sender_id:currentUser.id,content});
+    if(error){showStatus('chatStatus','ارسال پیام ممکن نشد: '+errText(error),'error');return;}
+    $('messageInput').value='';hideStatus('chatStatus');await loadMessages();
+  }
+  async function blockUser(userId,name) {
+    if(!confirm(`کاربر «${name}» مسدود شود؟`))return;
+    const {error}=await db.from('user_blocks').insert({blocker_id:currentUser.id,blocked_id:userId});
+    if(error&& !String(error.message).includes('duplicate')){alert('مسدودسازی انجام نشد: '+errText(error));return;}
+    if(activeChatPartner===userId){closeChat();}
+    alert('کاربر مسدود شد. دیگر در فهرست کشف و گفتگوهای قابل‌دسترسی نمایش داده نمی‌شود.');
+    await discover();await loadMatches();await loadConversations();await loadBlocks();
+  }
+  async function loadBlocks() {
+    const {data,error}=await db.from('user_blocks').select('id,blocker_id,blocked_id,created_at').eq('blocker_id',currentUser.id).order('created_at',{ascending:false});
+    if(error){$('blocksList').innerHTML='<p class="muted">فهرست مسدودشده‌ها در دسترس نیست: '+esc(errText(error))+'</p>';return;}
+    if(!data?.length){$('blocksList').innerHTML='<p class="muted">کاربری را مسدود نکرده‌ای.</p>';return;}
+    const ids=data.map(x=>x.blocked_id);const {data:people}=await db.from('profiles').select('id,display_name').in('id',ids);
+    const names=new Map((people||[]).map(p=>[p.id,p.display_name]));
+    $('blocksList').innerHTML=data.map(b=>`<div class="chat-item"><span>${esc(names.get(b.blocked_id)||'کاربر')}</span><button class="small secondary unblock-btn" data-id="${esc(b.blocked_id)}">رفع مسدودی</button></div>`).join('');
+    $('blocksList').querySelectorAll('.unblock-btn').forEach(b=>b.addEventListener('click',()=>unblockUser(b.dataset.id)));
+  }
+  async function unblockUser(userId) {
+    const {error}=await db.from('user_blocks').delete().eq('blocker_id',currentUser.id).eq('blocked_id',userId);
+    if(error){alert('رفع مسدودی انجام نشد: '+errText(error));return;}
+    await loadBlocks();await discover();
+  }
+  async function reportUser(userId,name) {
+    const reason=prompt(`دلیل گزارش کاربر «${name}» را بنویس (مثلاً مزاحمت، جعل هویت، محتوای نامناسب):`);
+    if(!reason||!reason.trim())return;
+    const details=prompt('توضیحات تکمیلی (اختیاری):')||null;
+    const {error}=await db.from('user_reports').insert({reporter_id:currentUser.id,reported_user_id:userId,reason:reason.trim(),details});
+    if(error){alert('گزارش ثبت نشد: '+errText(error)+'\nممکن است مجوزهای جدول گزارش هنوز تنظیم نشده باشد.');return;}
+    alert('گزارش ثبت شد. ممنون که به امن‌تر شدن فضا کمک می‌کنی.');
+  }
+  async function closeChat(){if(messageChannel){await db.removeChannel(messageChannel);messageChannel=null;}activeConversation=null;activeChatPartner=null;$('chatPanel').classList.add('hidden');}
 
- button.textContent='❤️ لایک شد';
- showMessage('لایک با موفقیت ثبت شد.','success');
- await loadMatches();
-}
-
-async function loadMatches(){
- const {data:{user}}=await supabase.auth.getUser();
- if(!user)return;
-
- const box=$('myMatches');
- const {data:likes,error}=await supabase.from('likes')
- .select('sender_id,receiver_id')
- .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`);
-
- if(error){
-  box.innerHTML='<p class="empty">خطا در دریافت تطابق‌ها.</p>';
-  return;
- }
-
- const sent=new Set(likes.filter(x=>x.sender_id===user.id).map(x=>x.receiver_id));
- const received=new Set(likes.filter(x=>x.receiver_id===user.id).map(x=>x.sender_id));
- const mutualIds=[...sent].filter(id=>received.has(id));
-
- if(!mutualIds.length){
-  box.innerHTML='<p class="empty">هنوز تطابق دوطرفه‌ای نداری.</p>';
-  return;
- }
-
- const {data:profiles,error:profileError}=await supabase
- .from('discoverable_profiles')
- .select('id,display_name,city,age')
- .in('id',mutualIds);
-
- if(profileError){
-  box.innerHTML='<p class="empty">خطا در دریافت اطلاعات تطابق‌ها.</p>';
-  return;
- }
- if(!profiles.length){
-  box.innerHTML='<p class="empty">تطابق ثبت شده، اما پروفایل قابل نمایش نیست.</p>';
-  return;
- }
-
- box.innerHTML=profiles.map(p=>`
-  <article class="user-card">
-   <h4>💜 ${escapeHTML(p.display_name)}</h4>
-   <p>سن: ${escapeHTML(p.age)} سال</p>
-   <p>شهر: ${escapeHTML(p.city||'اعلام نشده')}</p>
-   <p class="success">تطابق دوطرفه ایجاد شد!</p>
-  </article>
- `).join('');
-}
-
-$('searchProfiles').addEventListener('click',searchProfiles);
-
-$('logoutBtn').addEventListener('click',async()=>{
- const {error}=await supabase.auth.signOut();
- if(error){showMessage(error.message,'error');return;}
- showMessage('از حساب خارج شدی.','success');
- await refreshAccount();
-});
-
-supabase.auth.onAuthStateChange(()=>{
- setTimeout(refreshAccount,0);
-});
-
-refreshAccount();
+  $('signupBtn').addEventListener('click',signUp);$('loginBtn').addEventListener('click',signIn);$('resetBtn').addEventListener('click',resetPassword);
+  $('logoutBtn').addEventListener('click',async()=>{await closeChat();await db.auth.signOut();});
+  $('profileForm').addEventListener('submit',saveProfile);$('discoverBtn').addEventListener('click',discover);
+  $('messageForm').addEventListener('submit',sendMessage);$('closeChatBtn').addEventListener('click',closeChat);
+  $('refreshBlocksBtn').addEventListener('click',loadBlocks);
+  $('yearNow').textContent=new Date().getFullYear();
+  db.auth.onAuthStateChange((_event,session)=>{setLoggedIn(session?.user||null);if(session?.user){setTimeout(refreshAll,0);}else{myProfile=null;$('profilesGrid').innerHTML='';$('matchesList').innerHTML='';$('conversationsList').innerHTML='';$('blocksList').innerHTML='';}});
+  db.auth.getSession().then(({data})=>{setLoggedIn(data.session?.user||null);if(data.session?.user)refreshAll();});
+})();
 </script>
 </body>
 </html>
