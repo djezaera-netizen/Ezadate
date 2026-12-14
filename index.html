@@ -38,6 +38,7 @@
     .bottom-nav button{flex:1;background:transparent;color:#a99bb8;border-radius:14px;padding:7px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom-nav button b{font-size:20px;line-height:1.2}.bottom-nav button.active{color:#ff9ac5;background:#39243f}
     #profileSection .form-grid{grid-template-columns:1fr 1fr}#profileSection h2,#matchesSection h2,#chatsSection h2,#blocksSection h2{margin-bottom:12px}
     .chat-item{border-radius:15px;padding:13px}.foot{padding-bottom:10px}
+    .photo-picker-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.photo-preview-wrap{width:104px;height:104px;border-radius:22px;overflow:hidden;border:1px solid #6b527d;background:linear-gradient(145deg,#704477,#2a2038);display:grid;place-items:center;flex:0 0 auto}.photo-preview-wrap img{width:100%;height:100%;object-fit:cover}.photo-preview-wrap span{font-size:42px;color:#ffe5f2}.photo-picker-actions{flex:1;min-width:190px}.photo-picker-actions input{font-size:12px;padding:8px}.swipe-visual{overflow:hidden}.swipe-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.swipe-visual .initial-fallback{position:relative;z-index:0}.swipe-controls .block{width:42px;height:42px;font-size:17px;background:#392333;color:#ffc7d4;border:1px solid #704056}
     @media(max-width:430px){.swipe-card{min-height:410px}.swipe-visual{height:220px}#profileSection .form-grid{grid-template-columns:1fr}}
 
   </style>
@@ -61,7 +62,7 @@
     <h2>ورود یا ساخت حساب</h2>
     <div class="form-grid">
       <div class="field"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
-      <div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۶ نویسه"></div>
+      <div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۱۰ نویسه"></div>
     </div>
     <div class="row" style="margin-top:13px"><button id="signupBtn">ساخت حساب</button><button id="loginBtn" class="secondary">ورود</button><button id="resetBtn" class="secondary">فراموشی رمز</button></div>
     <p class="notice">برای ساخت حساب از ایمیل معتبر استفاده کن. ممکن است برای تأیید ایمیل، پیام تأیید دریافت کنی.</p>
@@ -75,6 +76,18 @@
         <div class="form-grid">
           <div class="field"><label for="displayName">نام نمایشی</label><input id="displayName" maxlength="50" required></div>
           <div class="field"><label for="birthDate">تاریخ تولد</label><input id="birthDate" type="date" required></div>
+          <div class="field photo-field">
+            <label for="profilePhotoInput">عکس پروفایل</label>
+            <div class="photo-picker-row">
+              <div class="photo-preview-wrap"><img id="profilePhotoPreview" alt="پیش‌نمایش عکس پروفایل" class="hidden"><span id="profilePhotoPlaceholder">♡</span></div>
+              <div class="photo-picker-actions">
+                <input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="notice">JPG، PNG یا WebP؛ حداکثر ۱۰ مگابایت. تصویر به JPG فشرده می‌شود.</p>
+                <div class="row"><button type="button" id="uploadPhotoBtn" class="small">بارگذاری عکس</button><button type="button" id="removePhotoBtn" class="secondary small">حذف عکس</button></div>
+              </div>
+            </div>
+            <div id="photoStatus" class="status hidden" aria-live="polite"></div>
+          </div>
           <div class="field"><label for="country">کشور</label><input id="country" maxlength="60" placeholder="مثلاً ایران"></div>
           <div class="field"><label for="city">شهر</label><input id="city" maxlength="60" placeholder="مثلاً تهران"></div>
           <div class="field"><label for="gender">جنسیت (اختیاری)</label><select id="gender"><option value="">ترجیح می‌دهم نگویم</option><option value="woman">زن</option><option value="man">مرد</option><option value="other">سایر</option></select></div>
@@ -84,7 +97,8 @@
         <div class="row" style="margin-top:12px"><button type="submit">ذخیره پروفایل</button><label class="checkline"><input id="visibleToggle" type="checkbox"> پروفایلم برای کاربران واردشده قابل مشاهده باشد.</label></div>
       </form>
       <div id="profileStatus" class="status hidden"></div>
-      <p class="notice">تاریخ تولد برای محاسبه سن استفاده می‌شود و در کارت عمومی نمایش داده نمی‌شود. این فرم به‌تنهایی احراز هویت یا تأیید واقعی سن محسوب نمی‌شود.</p>
+      <button type="button" id="openBlocksBtn" class="secondary small" style="margin-top:10px">مدیریت کاربران مسدودشده</button>
+      <p class="notice">تاریخ تولد برای کنترل حداقل سن ۱۸ سال استفاده می‌شود و در کارت عمومی نمایش داده نمی‌شود. کنترل تاریخ تولد، احراز هویت واقعی نیست. عکس پروفایل فقط برای کاربران واردشده‌ای که اجازه مشاهده پروفایل تو را دارند نمایش داده می‌شود؛ تصویر خصوصی یا مدرک هویتی بارگذاری نکن.</p>
     </section>
 
     <section id="discoverSection" class="section active-view">
@@ -156,7 +170,7 @@
       <div id="betaFeedbackStatus" class="status hidden" aria-live="polite"></div>
     </form>
   </section>
-  <section class="section"><h2>امنیت و احترام</h2><p class="muted">هرگونه ارتباط باید با رضایت آزادانه و دوطرفه باشد. اطلاعات خصوصی، نشانی دقیق، مدارک هویتی و اطلاعات مالی خود را در پروفایل یا گفتگو منتشر نکن. در صورت رفتار نامناسب، کاربر را مسدود و گزارش کن. مسدودسازی در این نسخه دسترسی به کشف و گفتگو را محدود می‌کند.</p></section>
+  <section class="section"><h2>امنیت و احترام</h2><p class="muted">هرگونه ارتباط باید با رضایت آزادانه و دوطرفه باشد. اطلاعات خصوصی، نشانی دقیق، مدارک هویتی و اطلاعات مالی خود را در پروفایل یا گفتگو منتشر نکن. عکس پروفایل فقط برای کاربران واردشده‌ای که اجازه مشاهده پروفایل را دارند نمایش داده می‌شود. در صورت رفتار نامناسب، از دکمه مسدودسازی یا گزارش استفاده کن. رمز عبور منحصربه‌فرد و قوی انتخاب کن. کنترل تاریخ تولد، جایگزین احراز هویت واقعی نیست.</p></section>
   <footer class="foot">EZADATE © <span id="yearNow"></span> — ارتباط سالم با احترام به انتخاب و حریم خصوصی</footer>
 </main>
 
@@ -195,6 +209,71 @@
     if(beforeBirthday) age--;
     return age>=18;
   }
+  function profilePhotoPath(userId=currentUser?.id){ return userId ? `${userId}/avatar.jpg` : null; }
+  async function profilePhotoUrl(userId){
+    const path=profilePhotoPath(userId); if(!path) return '';
+    const {data,error}=await db.storage.from('profile-photos').createSignedUrl(path,3600);
+    return error ? '' : (data?.signedUrl||'');
+  }
+  function resetPhotoPreview(){
+    const img=$('profilePhotoPreview'); img.removeAttribute('src'); img.classList.add('hidden');
+    $('profilePhotoPlaceholder').classList.remove('hidden');
+  }
+  async function showProfilePhoto(){
+    if(!currentUser){resetPhotoPreview();return;}
+    const img=$('profilePhotoPreview'), url=await profilePhotoUrl(currentUser.id);
+    if(!url){resetPhotoPreview();return;}
+    img.onload=()=>{img.classList.remove('hidden');$('profilePhotoPlaceholder').classList.add('hidden');};
+    img.onerror=()=>{resetPhotoPreview();};
+    img.src=url;
+  }
+  function makeSafeJpeg(file){
+    return new Promise((resolve,reject)=>{
+      if(!file || !['image/jpeg','image/png','image/webp'].includes(file.type)){reject(new Error('فقط فایل JPG، PNG یا WebP مجاز است.'));return;}
+      if(file.size>10*1024*1024){reject(new Error('حجم عکس باید کمتر از ۱۰ مگابایت باشد.'));return;}
+      const objectUrl=URL.createObjectURL(file), image=new Image();
+      image.onload=()=>{
+        try{
+          if(!image.naturalWidth||!image.naturalHeight){throw new Error('فایل تصویر معتبر نیست.');}
+          const side=Math.min(image.naturalWidth,image.naturalHeight), sx=(image.naturalWidth-side)/2, sy=(image.naturalHeight-side)/2;
+          const canvas=document.createElement('canvas'); canvas.width=640; canvas.height=640;
+          const ctx=canvas.getContext('2d',{alpha:false});
+          ctx.drawImage(image,sx,sy,side,side,0,0,640,640);
+          canvas.toBlob(blob=>{URL.revokeObjectURL(objectUrl);if(!blob){reject(new Error('پردازش تصویر انجام نشد.'));return;}if(blob.size>2*1024*1024){reject(new Error('حجم تصویر پردازش‌شده بیش از حد مجاز است.'));return;}resolve(blob);},'image/jpeg',0.84);
+        }catch(e){URL.revokeObjectURL(objectUrl);reject(e);}
+      };
+      image.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error('خواندن تصویر ممکن نشد.'));};
+      image.src=objectUrl;
+    });
+  }
+  async function uploadProfilePhoto(){
+    if(!currentUser){showStatus('photoStatus','ابتدا وارد حساب شو.','error');return;}
+    if(!myProfile || !isAdult(myProfile.birth_date)){showStatus('photoStatus','ابتدا تاریخ تولد معتبر بالای ۱۸ سال را در پروفایل ذخیره کن.','error');return;}
+    const file=$('profilePhotoInput').files?.[0];
+    if(!file){showStatus('photoStatus','ابتدا یک عکس انتخاب کن.','error');return;}
+    const button=$('uploadPhotoBtn');button.disabled=true;hideStatus('photoStatus');
+    try{
+      const blob=await makeSafeJpeg(file), path=profilePhotoPath();
+      const {error}=await db.storage.from('profile-photos').upload(path,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'3600'});
+      if(error) throw error;
+      await showProfilePhoto();
+      $('profilePhotoInput').value='';
+      showStatus('photoStatus','عکس پروفایل با موفقیت بارگذاری شد.','success');
+      if(swipeProfiles.length) await discover();
+    }catch(e){showStatus('photoStatus','بارگذاری عکس انجام نشد: '+errText(e)+'\nاگر مخزن عکس هنوز راه‌اندازی نشده، دستور SQL بخش عکس را اجرا کن.','error');}
+    finally{button.disabled=false;}
+  }
+  async function removeProfilePhoto(){
+    if(!currentUser)return;
+    const button=$('removePhotoBtn');button.disabled=true;
+    try{
+      const {error}=await db.storage.from('profile-photos').remove([profilePhotoPath()]);
+      if(error) throw error;
+      resetPhotoPreview();showStatus('photoStatus','عکس پروفایل حذف شد.','success');
+      if(swipeProfiles.length) await discover();
+    }catch(e){showStatus('photoStatus','حذف عکس انجام نشد: '+errText(e),'error');}
+    finally{button.disabled=false;}
+  }
   async function loadProfile() {
     if(!currentUser) return;
     const {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
@@ -205,6 +284,9 @@
       $('country').value=data.country||''; $('city').value=data.city||'';
       $('gender').value=data.gender||''; $('goal').value=data.relationship_goal||'romantic';
       $('bio').value=data.bio||''; $('visibleToggle').checked=!!data.is_visible;
+      await showProfilePhoto();
+    } else {
+      resetPhotoPreview();
     }
   }
   async function refreshAll() {
@@ -214,7 +296,7 @@
   }
   async function signUp() {
     const email=$('authEmail').value.trim(), password=$('authPassword').value;
-    if(!email||password.length<6){showStatus('authStatus','ایمیل معتبر و رمز عبور حداقل ۶ نویسه وارد کن.','error');return;}
+    if(!email||password.length<10){showStatus('authStatus','ایمیل معتبر و رمز عبور حداقل ۱۰ نویسه وارد کن.','error');return;}
     const {data,error}=await db.auth.signUp({email,password});
     if(error){showStatus('authStatus',errText(error),'error');return;}
     showStatus('authStatus',data.session?'حساب ساخته شد و وارد شدی.':'حساب ساخته شد. ایمیلت را برای تأیید بررسی کن؛ سپس وارد شو.','success');
@@ -250,17 +332,19 @@
     if(swipeIndex>=swipeProfiles.length){host.innerHTML='<div class="card" style="text-align:center;padding:35px 20px"><div style="font-size:42px">✨</div><h3>فعلاً همین‌قدر!</h3><p class="muted">پروفایل دیگری با این فیلترها پیدا نشد. می‌توانی فیلترها را تغییر بدهی یا بعداً دوباره سر بزنی.</p></div>';return;}
     const p=swipeProfiles[swipeIndex];
     const initials=esc((p.display_name||'؟').trim().slice(0,1));
+    const photoMarkup=p.photo_url?`<img src="${esc(p.photo_url)}" alt="عکس پروفایل ${esc(p.display_name)}" onerror="this.style.display='none'">`:'';
     host.innerHTML=`<article class="swipe-card" id="activeSwipeCard" data-id="${esc(p.id)}">
-      <div class="swipe-visual">${initials}</div>
+      <div class="swipe-visual"><span class="initial-fallback">${initials}</span>${photoMarkup}</div>
       <div class="swipe-info"><h3>${esc(p.display_name)}, ${esc(p.age||'')}</h3>
       <div class="swipe-meta">${esc([p.city,p.country].filter(Boolean).join('، ')||'مکان ثبت نشده')} ${p.gender?'· '+esc(genderNames[p.gender]||''):''}</div>
       <div class="pill swipe-goal">${esc(goalNames[p.relationship_goal]||'')}</div>
       <p class="swipe-bio">${esc(p.bio||'هنوز توضیحی ننوشته است.')}</p></div>
-      <div class="swipe-controls"><button class="report" id="swipeReport" title="گزارش کاربر" aria-label="گزارش">!</button><button class="pass" id="swipePass" title="رد کردن" aria-label="رد کردن">✕</button><button class="like" id="swipeLike" title="پسندیدن" aria-label="پسندیدن">♥</button></div>
+      <div class="swipe-controls"><button class="report" id="swipeReport" title="گزارش کاربر" aria-label="گزارش">!</button><button class="block" id="swipeBlock" title="مسدود کردن" aria-label="مسدود کردن">⊘</button><button class="pass" id="swipePass" title="رد کردن" aria-label="رد کردن">✕</button><button class="like" id="swipeLike" title="پسندیدن" aria-label="پسندیدن">♥</button></div>
       <p class="swipe-hint">برای رد یا پسندیدن، کارت را به چپ یا راست بکش</p></article>`;
     $('swipePass').addEventListener('click',()=>advanceSwipe('left'));
     $('swipeLike').addEventListener('click',()=>advanceSwipe('right'));
     $('swipeReport').addEventListener('click',()=>reportUser(p.id,p.display_name));
+    $('swipeBlock').addEventListener('click',()=>blockUser(p.id,p.display_name));
     attachSwipeGesture($('activeSwipeCard'));
   }
   function attachSwipeGesture(card){
@@ -292,7 +376,8 @@
     const {data:myLikes,error:likeErr}=await db.from('likes').select('receiver_id').eq('sender_id',currentUser.id);
     if(likeErr){showStatus('discoverStatus','خطا در دریافت پسندها: '+errText(likeErr),'error');return;}
     const liked=new Set((myLikes||[]).map(x=>x.receiver_id));
-    swipeProfiles=(data||[]).filter(p=>!liked.has(p.id));swipeIndex=0;
+    const visibleProfiles=await Promise.all((data||[]).map(async p=>({...p,photo_url:await profilePhotoUrl(p.id)})));
+    swipeProfiles=visibleProfiles.filter(p=>!liked.has(p.id));swipeIndex=0;
     $('discoverCount').textContent=swipeProfiles.length+' پروفایل جدید';
     if(!swipeProfiles.length){showStatus('discoverStatus','فعلاً پروفایل جدیدی با این فیلترها پیدا نشد.','');$('profilesGrid').innerHTML='<div class="card" style="text-align:center;padding:30px">💜<p>بعداً دوباره سر بزن یا فیلترها را تغییر بده.</p></div>';return;}
     renderSwipeCard();
@@ -418,6 +503,17 @@
   $('signupBtn').addEventListener('click',signUp);$('loginBtn').addEventListener('click',signIn);$('resetBtn').addEventListener('click',resetPassword);
   $('logoutBtn').addEventListener('click',async()=>{await closeChat();await db.auth.signOut();});
   $('profileForm').addEventListener('submit',saveProfile);$('discoverBtn').addEventListener('click',discover);
+  $('openBlocksBtn').addEventListener('click',()=>{
+    document.querySelectorAll('#appSection>.section').forEach(section=>section.classList.toggle('active-view',section.id==='blocksSection'));
+    $('bottomNav').querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+    loadBlocks();
+  });
+  $('uploadPhotoBtn').addEventListener('click',uploadProfilePhoto);$('removePhotoBtn').addEventListener('click',removeProfilePhoto);
+  $('profilePhotoInput').addEventListener('change',()=>{
+    const file=$('profilePhotoInput').files?.[0]; if(!file)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){showStatus('photoStatus','فقط JPG، PNG یا WebP تا حداکثر ۱۰ مگابایت انتخاب کن.','error');$('profilePhotoInput').value='';return;}
+    const previewUrl=URL.createObjectURL(file),img=$('profilePhotoPreview');img.onload=()=>{img.classList.remove('hidden');$('profilePhotoPlaceholder').classList.add('hidden');URL.revokeObjectURL(previewUrl);};img.onerror=()=>{URL.revokeObjectURL(previewUrl);resetPhotoPreview();};img.src=previewUrl;hideStatus('photoStatus');
+  });
   $('messageForm').addEventListener('submit',sendMessage);$('closeChatBtn').addEventListener('click',closeChat);
   $('refreshBlocksBtn').addEventListener('click',loadBlocks);
   $('yearNow').textContent=new Date().getFullYear();
