@@ -9,79 +9,52 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--bg:#100d18;--panel:#1a1525;--panel2:#211a30;--line:#382b4b;--text:#f7f1ff;--muted:#b9adc8;--pink:#f16aa8;--purple:#a98aff;--danger:#ff647c;--ok:#70d6ae;--shadow:0 18px 55px #0006}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 85% 0%,#382044 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#21163b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-    button,input,select,textarea{font:inherit}
-    button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;color:#160f20;background:linear-gradient(120deg,var(--pink),var(--purple));font-weight:bold}
-    button:disabled{opacity:.5;cursor:not-allowed}
-    .secondary{background:#30253f;color:var(--text);border:1px solid var(--line)}
-    .danger{background:#4b202e;color:#ffdce4;border:1px solid #783346}
-    .small{padding:6px 10px;font-size:13px}
-    header{max-width:1100px;margin:auto;padding:24px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{font-size:27px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}
-    .beta-badge{display:inline-block;padding:4px 11px;margin-right:8px;border:1px solid #a98aff;border-radius:20px;color:#d9c8ff;background:#302344;font-size:11px;vertical-align:middle;letter-spacing:0}
-    .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .wrap{max-width:1100px;margin:auto;padding:10px 18px 70px}
-    .hero{padding:52px 25px 42px;text-align:center;border:1px solid var(--line);border-radius:26px;background:linear-gradient(140deg,#21172dcc,#171222ee);box-shadow:var(--shadow)}
-    h1{font-size:clamp(30px,6vw,52px);line-height:1.4;margin:0 0 12px}
-    .gradient{background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}
-    .lead{max-width:720px;margin:0 auto 22px;color:var(--muted)}
-    .pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
-    .pill{border:1px solid var(--line);background:#241c32;padding:6px 12px;border-radius:30px;color:#e8dff2;font-size:13px}
-    .section{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#191422ef;box-shadow:var(--shadow)}
-    .section h2{margin:0 0 14px;font-size:21px}
-    .muted{color:var(--muted)}
-    .hidden{display:none!important}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
-    .card{background:linear-gradient(145deg,#241c32,#191422);border:1px solid var(--line);border-radius:16px;padding:16px}
-    .card h3{margin:0 0 5px}
-    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-    .field{display:flex;flex-direction:column;gap:5px}
-    .field label{font-size:13px;color:var(--muted)}
-    input,select,textarea{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:11px;padding:11px;outline:none}
-    input:focus,select:focus,textarea:focus{border-color:var(--purple)}
-    textarea{min-height:90px;resize:vertical}
-    .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-    .row>*{flex:0 0 auto}
-    .status{padding:10px 13px;border-radius:12px;background:#292039;color:#e9def7;margin:12px 0;white-space:pre-wrap}
-    .status.error{background:#40202c;color:#ffdbe3}
-    .status.success{background:#18372f;color:#c9ffea}
-    .profile-card{display:flex;flex-direction:column;gap:8px}
-    .profile-meta{color:var(--muted);font-size:13px}
-    .profile-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
-    .chat-list{display:grid;gap:8px}
-    .chat-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#211a30;border:1px solid var(--line);border-radius:12px;padding:10px}
-    .messages{height:300px;overflow:auto;background:#100d18;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
-    .bubble{max-width:85%;padding:8px 12px;border-radius:13px;background:#30243f;align-self:flex-start;overflow-wrap:anywhere}
-    .bubble.mine{background:#57365c;align-self:flex-end}
-    .bubble time{display:block;color:#c9b9d8;font-size:10px}
-    .foot{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
-    .notice{font-size:12px;color:var(--muted);margin-top:8px}
-    .checkline{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px}
-    .checkline input{width:auto;margin-top:6px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#382044 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#21163b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;color:#160f20;background:linear-gradient(120deg,var(--pink),var(--purple));font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#30253f;color:var(--text);border:1px solid var(--line)}.danger{background:#4b202e;color:#ffdce4;border:1px solid #783346}.small{padding:6px 10px;font-size:13px}
+    header{max-width:1100px;margin:auto;padding:24px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:27px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wrap{max-width:1100px;margin:auto;padding:10px 18px 70px}.hero{padding:52px 25px 42px;text-align:center;border:1px solid var(--line);border-radius:26px;background:linear-gradient(140deg,#21172dcc,#171222ee);box-shadow:var(--shadow)}h1{font-size:clamp(30px,6vw,52px);line-height:1.4;margin:0 0 12px}.gradient{background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}.lead{max-width:720px;margin:0 auto 22px;color:var(--muted)}.pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid var(--line);background:#241c32;padding:6px 12px;border-radius:30px;color:#e8dff2;font-size:13px}
+    .section{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#191422eF;box-shadow:var(--shadow)}.section h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted)}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:linear-gradient(145deg,#241c32,#191422);border:1px solid var(--line);border-radius:16px;padding:16px}.card h3{margin:0 0 5px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:11px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple)}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.status{padding:10px 13px;border-radius:12px;background:#292039;color:#e9def7;margin:12px 0;white-space:pre-wrap}.status.error{background:#40202c;color:#ffdbe3}.status.success{background:#18372f;color:#c9ffea}.profile-card{display:flex;flex-direction:column;gap:8px}.profile-meta{color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.chat-list{display:grid;gap:8px}.chat-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#211a30;border:1px solid var(--line);border-radius:12px;padding:10px}.messages{height:300px;overflow:auto;background:#100d18;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}.bubble{max-width:85%;padding:8px 12px;border-radius:13px;background:#30243f;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#57365c;align-self:flex-end}.bubble time{display:block;color:#c9b9d8;font-size:10px}.foot{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:8px}.checkline{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px}.checkline input{width:auto;margin-top:6px}
     @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding:35px 17px}.section{padding:16px}.header-actions{width:100%}.header-actions button{flex:1}}
+
+    /* EZADATE swipe-first app shell */
+    body{padding-bottom:92px;background:radial-gradient(ellipse at 50% -10%,#4a285e 0,transparent 42%),#100d18}
+    header{max-width:560px;padding:15px 18px 8px;position:sticky;top:0;z-index:20;background:#100d18eF;backdrop-filter:blur(16px)}
+    .brand{font-size:25px}.wrap{max-width:560px;padding:8px 14px 30px}
+    .hero{padding:18px 16px;margin:6px 0 14px;border-radius:20px}.hero h1{font-size:25px}.hero .lead{font-size:13px;margin-bottom:8px}.hero .pills{margin-top:8px}.hero .pill{font-size:11px}
+    .section{margin-top:13px;padding:17px;border-radius:20px;background:#1a1525f5}
+    #appSection>.section{display:none}#appSection>.section.active-view{display:block}
+    #appSection{padding-bottom:12px}
+    #discoverSection{padding:14px 12px 18px}
+    #discoverSection>h2{font-size:19px;margin:0 4px 8px}
+    #discoverFilters{margin:0 3px 12px}
+    #profilesGrid{display:block!important;position:relative;max-width:430px;margin:10px auto 0!important;min-height:450px}
+    .swipe-card{position:relative;min-height:430px;overflow:hidden;border-radius:26px;border:1px solid #554064;background:linear-gradient(160deg,#33213f,#1b1528 62%,#15111e);box-shadow:0 22px 55px #0008;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;transition:transform .22s ease,opacity .22s ease}
+    .swipe-card.swiping{transition:none}.swipe-card.out-left{transform:translateX(-120%) rotate(-18deg);opacity:0}.swipe-card.out-right{transform:translateX(120%) rotate(18deg);opacity:0}
+    .swipe-visual{height:245px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,#8d4e91,#43284f 50%,#21182e 100%);font-size:76px;font-weight:900;color:#fff;text-shadow:0 5px 25px #0008}
+    .swipe-visual:after{content:'EZADATE';position:absolute;bottom:12px;right:15px;font-size:12px;letter-spacing:3px;color:#ffffffa8}
+    .swipe-info{padding:17px 18px 10px;flex:1}.swipe-info h3{font-size:25px;margin:0 0 3px}.swipe-meta{font-size:13px;color:var(--muted)}.swipe-bio{font-size:14px;line-height:1.9;margin:12px 0 7px}.swipe-goal{display:inline-block;margin-top:8px}
+    .swipe-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 0 2px}.swipe-controls button{border-radius:50%;width:58px;height:58px;padding:0;font-size:24px;display:grid;place-items:center;box-shadow:0 8px 25px #0006}.swipe-controls .pass{background:#2c2437;color:#f1ddeb;border:1px solid #5b486b}.swipe-controls .like{background:linear-gradient(135deg,#f16aa8,#a98aff);color:white;width:68px;height:68px;font-size:28px}.swipe-controls .report{width:42px;height:42px;font-size:17px;background:#392333;color:#ffc7d4;border:1px solid #704056}
+    .swipe-hint{text-align:center;color:var(--muted);font-size:11px;margin:7px 0 0}
+    .bottom-nav{position:fixed;z-index:50;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:5px;background:#171221ed;border-top:1px solid #493657;backdrop-filter:blur(18px)}
+    .bottom-nav button{flex:1;background:transparent;color:#a99bb8;border-radius:14px;padding:7px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom-nav button b{font-size:20px;line-height:1.2}.bottom-nav button.active{color:#ff9ac5;background:#39243f}
+    #profileSection .form-grid{grid-template-columns:1fr 1fr}#profileSection h2,#matchesSection h2,#chatsSection h2,#blocksSection h2{margin-bottom:12px}
+    .chat-item{border-radius:15px;padding:13px}.foot{padding-bottom:10px}
+    @media(max-width:430px){.swipe-card{min-height:410px}.swipe-visual{height:220px}#profileSection .form-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
 <header>
-  <div class="brand">EZADATE <span class="beta-badge">PUBLIC BETA</span></div>
+  <div class="brand">EZADATE</div>
   <div class="header-actions">
     <span id="accountLabel" class="muted">وارد نشده‌ای</span>
     <button id="logoutBtn" class="secondary small hidden">خروج</button>
   </div>
 </header>
-
 <main class="wrap">
   <section class="hero">
     <h1>آشنایی، با <span class="gradient">انتخاب و احترام</span></h1>
     <p class="lead">EZADATE فضایی برای آشنایی بزرگسالان است؛ با هدف روشن، رضایت دوطرفه، مرزبندی مشخص و احترام به حریم خصوصی.</p>
-    <div class="pills">
-      <span class="pill">نسخه آزمایشی عمومی</span>
-      <span class="pill">۱۸ سال به بالا</span>
-      <span class="pill">رضایت دوطرفه</span>
-      <span class="pill">کنترل حریم خصوصی</span>
-      <span class="pill">گفتگو پس از تطابق</span>
-    </div>
+    <div class="pills"><span class="pill">۱۸ سال به بالا</span><span class="pill">رضایت دوطرفه</span><span class="pill">کنترل حریم خصوصی</span><span class="pill">گفتگو پس از تطابق</span></div>
   </section>
 
   <section id="authSection" class="section">
@@ -90,17 +63,13 @@
       <div class="field"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
       <div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۶ نویسه"></div>
     </div>
-    <div class="row" style="margin-top:13px">
-      <button id="signupBtn">ساخت حساب</button>
-      <button id="loginBtn" class="secondary">ورود</button>
-      <button id="resetBtn" class="secondary">فراموشی رمز</button>
-    </div>
+    <div class="row" style="margin-top:13px"><button id="signupBtn">ساخت حساب</button><button id="loginBtn" class="secondary">ورود</button><button id="resetBtn" class="secondary">فراموشی رمز</button></div>
     <p class="notice">برای ساخت حساب از ایمیل معتبر استفاده کن. ممکن است برای تأیید ایمیل، پیام تأیید دریافت کنی.</p>
     <div id="authStatus" class="status hidden"></div>
   </section>
 
   <section id="appSection" class="hidden">
-    <section class="section">
+    <section id="profileSection" class="section">
       <h2>پروفایل من</h2>
       <form id="profileForm">
         <div class="form-grid">
@@ -112,16 +81,13 @@
           <div class="field"><label for="goal">هدف آشنایی</label><select id="goal" required><option value="romantic">رابطه عاشقانه</option><option value="fwb">دوستی با مزایای صمیمانه</option><option value="sex_partner">پارتنر جنسی</option><option value="friendship">دوستی و گفتگو</option></select></div>
         </div>
         <div class="field" style="margin-top:12px"><label for="bio">درباره من</label><textarea id="bio" maxlength="500" placeholder="کمی درباره خودت بنویس..."></textarea></div>
-        <div class="row" style="margin-top:12px">
-          <button type="submit">ذخیره پروفایل</button>
-          <label class="checkline"><input id="visibleToggle" type="checkbox"> پروفایلم برای کاربران واردشده قابل مشاهده باشد.</label>
-        </div>
+        <div class="row" style="margin-top:12px"><button type="submit">ذخیره پروفایل</button><label class="checkline"><input id="visibleToggle" type="checkbox"> پروفایلم برای کاربران واردشده قابل مشاهده باشد.</label></div>
       </form>
       <div id="profileStatus" class="status hidden"></div>
       <p class="notice">تاریخ تولد برای محاسبه سن استفاده می‌شود و در کارت عمومی نمایش داده نمی‌شود. این فرم به‌تنهایی احراز هویت یا تأیید واقعی سن محسوب نمی‌شود.</p>
     </section>
 
-    <section class="section">
+    <section id="discoverSection" class="section active-view">
       <h2>کشف افراد</h2>
       <div class="form-grid">
         <div class="field"><label for="filterCity">شهر</label><input id="filterCity" placeholder="همه شهرها"></div>
@@ -133,14 +99,14 @@
       <div id="profilesGrid" class="grid" style="margin-top:14px"></div>
     </section>
 
-    <section class="section">
+    <section id="matchesSection" class="section">
       <h2>تطابق‌های دوطرفه</h2>
       <p class="muted">وقتی هر دو نفر یکدیگر را پسندیده باشند، امکان شروع گفتگو فراهم می‌شود.</p>
       <div id="matchesList" class="grid"></div>
       <div id="matchesStatus" class="status hidden"></div>
     </section>
 
-    <section class="section">
+    <section id="chatsSection" class="section">
       <h2>گفتگوها</h2>
       <div id="conversationsList" class="chat-list"></div>
       <div id="chatPanel" class="hidden" style="margin-top:14px">
@@ -154,49 +120,17 @@
       </div>
     </section>
 
-    <section class="section">
+    <section id="blocksSection" class="section">
       <h2>مسدودشده‌ها</h2>
       <div id="blocksList" class="chat-list"></div>
       <button id="refreshBlocksBtn" class="secondary small" style="margin-top:10px">به‌روزرسانی فهرست</button>
     </section>
-  </section>
-
-  <!-- فرم عمومی بازخورد؛ بدون نیاز به ورود -->
-  <section class="section" id="betaFeedbackSection">
-    <h2>گزارش باگ و پیشنهاد</h2>
-    <p class="muted">EZADATE در نسخه آزمایشی عمومی است. اگر مشکلی دیدی یا پیشنهادی برای بهترشدن سایت داری، از این قسمت برای ما بفرست.</p>
-    <form id="betaFeedbackForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="feedbackCategory">نوع بازخورد</label>
-          <select id="feedbackCategory" required>
-            <option value="bug">گزارش مشکل یا باگ</option>
-            <option value="suggestion">پیشنهاد و ایده</option>
-            <option value="other">سایر موارد</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="feedbackDevice">دستگاه مورد استفاده</label>
-          <select id="feedbackDevice" required>
-            <option value="android">اندروید</option>
-            <option value="iphone">آیفون</option>
-            <option value="computer">کامپیوتر</option>
-            <option value="other">سایر</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="feedbackEmail">ایمیل برای پاسخ (اختیاری)</label>
-          <input id="feedbackEmail" type="email" maxlength="254" placeholder="name@example.com">
-        </div>
-      </div>
-      <div class="field" style="margin-top:12px">
-        <label for="feedbackDescription">شرح مشکل یا پیشنهاد</label>
-        <textarea id="feedbackDescription" maxlength="2000" minlength="10" required placeholder="مشکل یا پیشنهادت را اینجا بنویس..."></textarea>
-      </div>
-      <button type="submit" id="feedbackSubmitBtn" style="margin-top:12px">ارسال بازخورد</button>
-    </form>
-    <div id="feedbackStatus" class="status hidden" role="status" aria-live="polite"></div>
-    <p class="notice">برای امنیت خودت رمز عبور، اطلاعات بانکی یا مدارک هویتی را در این فرم وارد نکن. این فرم برای گزارش مشکل و پیشنهاد است، نه پشتیبانی فوری.</p>
+    <nav id="bottomNav" class="bottom-nav hidden" aria-label="منوی اصلی EZADATE">
+      <button type="button" class="active" data-view="discoverSection"><b>♡</b>کشف</button>
+      <button type="button" data-view="matchesSection"><b>♥</b>تطابق‌ها</button>
+      <button type="button" data-view="chatsSection"><b>▤</b>پیام‌ها</button>
+      <button type="button" data-view="profileSection"><b>●</b>پروفایل</button>
+    </nav>
   </section>
 
   <section class="section">
@@ -208,12 +142,21 @@
       <article class="card"><h3>دوستی و گفتگو</h3><p class="muted">برای آشنایی دوستانه، گفتگو و پیدا کردن همراه.</p></article>
     </div>
   </section>
-
-  <section class="section">
-    <h2>امنیت و احترام</h2>
-    <p class="muted">هرگونه ارتباط باید با رضایت آزادانه و دوطرفه باشد. اطلاعات خصوصی، نشانی دقیق، مدارک هویتی و اطلاعات مالی خود را در پروفایل یا گفتگو منتشر نکن. در صورت رفتار نامناسب، کاربر را مسدود و گزارش کن. مسدودسازی در این نسخه دسترسی به کشف و گفتگو را محدود می‌کند.</p>
+  <section class="section" id="betaFeedbackSection">
+    <h2>بازخورد نسخه آزمایشی</h2>
+    <p class="muted">اگر با خطا روبه‌رو شدی یا پیشنهادی داری، برای بهتر شدن EZADATE با ما در میان بگذار.</p>
+    <form id="betaFeedbackForm">
+      <div class="form-grid">
+        <div class="field"><label for="feedbackCategory">نوع بازخورد</label><select id="feedbackCategory" required><option value="bug">گزارش خطا</option><option value="suggestion">پیشنهاد</option><option value="other">سایر</option></select></div>
+        <div class="field"><label for="feedbackDevice">دستگاه</label><select id="feedbackDevice" required><option value="android">اندروید</option><option value="iphone">آیفون</option><option value="computer">کامپیوتر</option><option value="other">سایر</option></select></div>
+      </div>
+      <div class="field" style="margin-top:10px"><label for="feedbackDescription">توضیحات (حداقل ۱۰ نویسه)</label><textarea id="feedbackDescription" minlength="10" maxlength="2000" required placeholder="مشکل یا پیشنهادت را توضیح بده..."></textarea></div>
+      <div class="field" style="margin-top:10px"><label for="feedbackEmail">ایمیل برای پیگیری (اختیاری)</label><input id="feedbackEmail" type="email" maxlength="254" placeholder="name@example.com"></div>
+      <button type="submit" style="margin-top:12px">ارسال بازخورد</button>
+      <div id="betaFeedbackStatus" class="status hidden" aria-live="polite"></div>
+    </form>
   </section>
-
+  <section class="section"><h2>امنیت و احترام</h2><p class="muted">هرگونه ارتباط باید با رضایت آزادانه و دوطرفه باشد. اطلاعات خصوصی، نشانی دقیق، مدارک هویتی و اطلاعات مالی خود را در پروفایل یا گفتگو منتشر نکن. در صورت رفتار نامناسب، کاربر را مسدود و گزارش کن. مسدودسازی در این نسخه دسترسی به کشف و گفتگو را محدود می‌کند.</p></section>
   <footer class="foot">EZADATE © <span id="yearNow"></span> — ارتباط سالم با احترام به انتخاب و حریم خصوصی</footer>
 </main>
 
@@ -223,219 +166,137 @@
   const SUPABASE_ANON_KEY = 'sb_publishable_6pWyhymyysYrL--iZu02zA_jN9Tj493';
   const { createClient } = window.supabase;
   const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
   let currentUser = null;
   let activeConversation = null;
   let activeChatPartner = null;
   let messageChannel = null;
   let myProfile = null;
-
   const $ = id => document.getElementById(id);
   const goalNames = {romantic:'رابطه عاشقانه',fwb:'دوستی با مزایای صمیمانه',sex_partner:'پارتنر جنسی',friendship:'دوستی و گفتگو'};
   const genderNames = {woman:'زن',man:'مرد',other:'سایر'};
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-  function showStatus(id, message, type='') {
-    const el=$(id);
-    el.textContent=message;
-    el.className='status'+(type?' '+type:'');
-    el.classList.remove('hidden');
-  }
-
-  function hideStatus(id) {
-    $(id).classList.add('hidden');
-  }
-
-  function errText(error) {
-    return error?.message || 'خطای نامشخص رخ داد.';
-  }
-
+  function showStatus(id, message, type='') { const el=$(id); el.textContent=message; el.className='status'+(type?' '+type:''); el.classList.remove('hidden'); }
+  function hideStatus(id) { $(id).classList.add('hidden'); }
+  function errText(error) { return error?.message || 'خطای نامشخص رخ داد.'; }
   function setLoggedIn(user) {
     currentUser=user||null;
     $('accountLabel').textContent=user ? user.email : 'وارد نشده‌ای';
     $('logoutBtn').classList.toggle('hidden',!user);
     $('authSection').classList.toggle('hidden',!!user);
     $('appSection').classList.toggle('hidden',!user);
+    $('bottomNav').classList.toggle('hidden',!user);
   }
-
   function isAdult(dateString) {
     if(!dateString) return false;
     const d=new Date(dateString+'T00:00:00');
     if(Number.isNaN(d.getTime())) return false;
-    const today=new Date();
-    let age=today.getFullYear()-d.getFullYear();
+    const today=new Date(); let age=today.getFullYear()-d.getFullYear();
     const beforeBirthday=today.getMonth()<d.getMonth() || (today.getMonth()===d.getMonth() && today.getDate()<d.getDate());
     if(beforeBirthday) age--;
     return age>=18;
   }
-
   async function loadProfile() {
     if(!currentUser) return;
     const {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
     if(error) throw error;
     myProfile=data;
     if(data){
-      $('displayName').value=data.display_name||'';
-      $('birthDate').value=data.birth_date||'';
-      $('country').value=data.country||'';
-      $('city').value=data.city||'';
-      $('gender').value=data.gender||'';
-      $('goal').value=data.relationship_goal||'romantic';
-      $('bio').value=data.bio||'';
-      $('visibleToggle').checked=!!data.is_visible;
+      $('displayName').value=data.display_name||''; $('birthDate').value=data.birth_date||'';
+      $('country').value=data.country||''; $('city').value=data.city||'';
+      $('gender').value=data.gender||''; $('goal').value=data.relationship_goal||'romantic';
+      $('bio').value=data.bio||''; $('visibleToggle').checked=!!data.is_visible;
     }
   }
-
   async function refreshAll() {
     if(!currentUser) return;
-    try {
-      await loadProfile();
-      await loadMatches();
-      await loadConversations();
-      await loadBlocks();
-    } catch(e) {
-      console.error(e);
-      showStatus('profileStatus','خطا در دریافت اطلاعات: '+errText(e),'error');
-    }
+    try { await loadProfile(); await loadMatches(); await loadConversations(); await loadBlocks(); if(myProfile) await discover(); }
+    catch(e){ console.error(e); showStatus('profileStatus','خطا در دریافت اطلاعات: '+errText(e),'error'); }
   }
-
   async function signUp() {
-    const email=$('authEmail').value.trim();
-    const password=$('authPassword').value;
-    if(!email||password.length<6){
-      showStatus('authStatus','ایمیل معتبر و رمز عبور حداقل ۶ نویسه وارد کن.','error');
-      return;
-    }
+    const email=$('authEmail').value.trim(), password=$('authPassword').value;
+    if(!email||password.length<6){showStatus('authStatus','ایمیل معتبر و رمز عبور حداقل ۶ نویسه وارد کن.','error');return;}
     const {data,error}=await db.auth.signUp({email,password});
-    if(error){
-      showStatus('authStatus',errText(error),'error');
-      return;
-    }
+    if(error){showStatus('authStatus',errText(error),'error');return;}
     showStatus('authStatus',data.session?'حساب ساخته شد و وارد شدی.':'حساب ساخته شد. ایمیلت را برای تأیید بررسی کن؛ سپس وارد شو.','success');
   }
-
   async function signIn() {
-    const email=$('authEmail').value.trim();
-    const password=$('authPassword').value;
+    const email=$('authEmail').value.trim(), password=$('authPassword').value;
     const {error}=await db.auth.signInWithPassword({email,password});
-    if(error) showStatus('authStatus',errText(error),'error');
-    else hideStatus('authStatus');
+    if(error) showStatus('authStatus',errText(error),'error'); else hideStatus('authStatus');
   }
-
   async function resetPassword() {
     const email=$('authEmail').value.trim();
-    if(!email){
-      showStatus('authStatus','ابتدا ایمیلت را وارد کن.','error');
-      return;
-    }
+    if(!email){showStatus('authStatus','ابتدا ایمیلت را وارد کن.','error');return;}
     const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-    if(error) showStatus('authStatus',errText(error),'error');
-    else showStatus('authStatus','اگر این ایمیل در سامانه ثبت شده باشد، لینک بازیابی برایش ارسال می‌شود.','success');
+    if(error) showStatus('authStatus',errText(error),'error'); else showStatus('authStatus','اگر این ایمیل در سامانه ثبت شده باشد، لینک بازیابی برایش ارسال می‌شود.','success');
   }
-
   async function saveProfile(event) {
     event.preventDefault();
     if(!currentUser) return;
     const birth=$('birthDate').value;
-    if(!isAdult(birth)){
-      showStatus('profileStatus','برای استفاده از EZADATE باید حداقل ۱۸ سال داشته باشی.','error');
-      return;
-    }
-    const payload={
-      id:currentUser.id,
-      display_name:$('displayName').value.trim(),
-      birth_date:birth,
-      country:$('country').value.trim()||null,
-      city:$('city').value.trim()||null,
-      gender:$('gender').value||null,
-      relationship_goal:$('goal').value,
-      bio:$('bio').value.trim()||null,
-      is_visible:$('visibleToggle').checked,
-      updated_at:new Date().toISOString()
-    };
-    if(!payload.display_name){
-      showStatus('profileStatus','نام نمایشی را وارد کن.','error');
-      return;
-    }
+    if(!isAdult(birth)){showStatus('profileStatus','برای استفاده از EZADATE باید حداقل ۱۸ سال داشته باشی.','error');return;}
+    const payload={id:currentUser.id,display_name:$('displayName').value.trim(),birth_date:birth,country:$('country').value.trim()||null,city:$('city').value.trim()||null,gender:$('gender').value||null,relationship_goal:$('goal').value,bio:$('bio').value.trim()||null,is_visible:$('visibleToggle').checked,updated_at:new Date().toISOString()};
+    if(!payload.display_name){showStatus('profileStatus','نام نمایشی را وارد کن.','error');return;}
     const {error}=await db.from('profiles').upsert(payload,{onConflict:'id'});
-    if(error){
-      showStatus('profileStatus','ذخیره نشد: '+errText(error),'error');
-      return;
-    }
-    myProfile=payload;
-    showStatus('profileStatus','پروفایل با موفقیت ذخیره شد.','success');
-    await loadMatches();
-    await loadConversations();
+    if(error){showStatus('profileStatus','ذخیره نشد: '+errText(error),'error');return;}
+    myProfile=payload; showStatus('profileStatus','پروفایل با موفقیت ذخیره شد.','success');
+    await loadMatches(); await loadConversations();
   }
-
+  let swipeProfiles=[];
+  let swipeIndex=0;
+  let swipeBusy=false;
+  function renderSwipeCard(){
+    const host=$('profilesGrid');
+    if(swipeIndex>=swipeProfiles.length){host.innerHTML='<div class="card" style="text-align:center;padding:35px 20px"><div style="font-size:42px">✨</div><h3>فعلاً همین‌قدر!</h3><p class="muted">پروفایل دیگری با این فیلترها پیدا نشد. می‌توانی فیلترها را تغییر بدهی یا بعداً دوباره سر بزنی.</p></div>';return;}
+    const p=swipeProfiles[swipeIndex];
+    const initials=esc((p.display_name||'؟').trim().slice(0,1));
+    host.innerHTML=`<article class="swipe-card" id="activeSwipeCard" data-id="${esc(p.id)}">
+      <div class="swipe-visual">${initials}</div>
+      <div class="swipe-info"><h3>${esc(p.display_name)}, ${esc(p.age||'')}</h3>
+      <div class="swipe-meta">${esc([p.city,p.country].filter(Boolean).join('، ')||'مکان ثبت نشده')} ${p.gender?'· '+esc(genderNames[p.gender]||''):''}</div>
+      <div class="pill swipe-goal">${esc(goalNames[p.relationship_goal]||'')}</div>
+      <p class="swipe-bio">${esc(p.bio||'هنوز توضیحی ننوشته است.')}</p></div>
+      <div class="swipe-controls"><button class="report" id="swipeReport" title="گزارش کاربر" aria-label="گزارش">!</button><button class="pass" id="swipePass" title="رد کردن" aria-label="رد کردن">✕</button><button class="like" id="swipeLike" title="پسندیدن" aria-label="پسندیدن">♥</button></div>
+      <p class="swipe-hint">برای رد یا پسندیدن، کارت را به چپ یا راست بکش</p></article>`;
+    $('swipePass').addEventListener('click',()=>advanceSwipe('left'));
+    $('swipeLike').addEventListener('click',()=>advanceSwipe('right'));
+    $('swipeReport').addEventListener('click',()=>reportUser(p.id,p.display_name));
+    attachSwipeGesture($('activeSwipeCard'));
+  }
+  function attachSwipeGesture(card){
+    let x=0,y=0,dx=0,dragging=false;
+    card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x=e.clientX;y=e.clientY;dx=0;dragging=true;card.setPointerCapture(e.pointerId);card.classList.add('swiping');});
+    card.addEventListener('pointermove',e=>{if(!dragging)return;dx=e.clientX-x;const dy=e.clientY-y;if(Math.abs(dx)>Math.abs(dy)){card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;}});
+    const finish=()=>{if(!dragging)return;dragging=false;card.classList.remove('swiping');if(dx>90)advanceSwipe('right');else if(dx< -90)advanceSwipe('left');else card.style.transform='';};
+    card.addEventListener('pointerup',finish);card.addEventListener('pointercancel',finish);
+  }
+  async function advanceSwipe(direction){
+    if(swipeBusy||swipeIndex>=swipeProfiles.length)return;
+    const p=swipeProfiles[swipeIndex];swipeBusy=true;
+    const card=$('activeSwipeCard');if(card){card.classList.add(direction==='right'?'out-right':'out-left');}
+    if(direction==='right'){
+      const {error}=await db.from('likes').insert({sender_id:currentUser.id,receiver_id:p.id});
+      if(error && !String(error.message||'').toLowerCase().includes('duplicate')){swipeBusy=false;alert('ثبت پسند انجام نشد: '+errText(error));if(card)card.classList.remove('out-right');return;}
+      await loadMatches();
+    }
+    swipeIndex++;swipeBusy=false;renderSwipeCard();
+  }
   async function discover() {
     if(!currentUser) return;
-    $('profilesGrid').innerHTML='';
-    $('discoverCount').textContent='';
-    hideStatus('discoverStatus');
-
+    $('profilesGrid').innerHTML=''; $('discoverCount').textContent=''; hideStatus('discoverStatus');
     let query=db.from('discoverable_profiles').select('id,display_name,age,country,city,bio,gender,relationship_goal').neq('id',currentUser.id).limit(50);
-    const city=$('filterCity').value.trim();
-    const goal=$('filterGoal').value;
-    const gender=$('filterGender').value;
-
-    if(city) query=query.ilike('city','%'+city+'%');
-    if(goal) query=query.eq('relationship_goal',goal);
-    if(gender) query=query.eq('gender',gender);
-
+    const city=$('filterCity').value.trim(), goal=$('filterGoal').value, gender=$('filterGender').value;
+    if(city) query=query.ilike('city','%'+city+'%'); if(goal) query=query.eq('relationship_goal',goal); if(gender) query=query.eq('gender',gender);
     const {data,error}=await query;
-    if(error){
-      showStatus('discoverStatus','جست‌وجو انجام نشد: '+errText(error),'error');
-      return;
-    }
-
-    $('discoverCount').textContent=(data?.length||0)+' پروفایل';
-    if(!data?.length){
-      showStatus('discoverStatus','فعلاً پروفایل قابل نمایشی پیدا نشد.');
-      return;
-    }
-
+    if(error){showStatus('discoverStatus','جست‌وجو انجام نشد: '+errText(error),'error');return;}
     const {data:myLikes,error:likeErr}=await db.from('likes').select('receiver_id').eq('sender_id',currentUser.id);
-    if(likeErr){
-      showStatus('discoverStatus','خطا در دریافت پسندها: '+errText(likeErr),'error');
-      return;
-    }
-
+    if(likeErr){showStatus('discoverStatus','خطا در دریافت پسندها: '+errText(likeErr),'error');return;}
     const liked=new Set((myLikes||[]).map(x=>x.receiver_id));
-
-    $('profilesGrid').innerHTML=data.map(p=>`
-      <article class="card profile-card">
-        <div>
-          <h3>${esc(p.display_name)}, ${esc(p.age)}</h3>
-          <div class="profile-meta">${esc([p.city,p.country].filter(Boolean).join('، ')||'مکان ثبت نشده')} · ${esc(genderNames[p.gender]||'')}</div>
-          <div class="pill" style="display:inline-block;margin-top:7px">${esc(goalNames[p.relationship_goal]||'')}</div>
-          <p>${esc(p.bio||'هنوز توضیحی ننوشته است.')}</p>
-        </div>
-        <div class="profile-actions">
-          <button class="small like-btn" data-id="${esc(p.id)}" ${liked.has(p.id)?'disabled':''}>${liked.has(p.id)?'پسندیده‌ای':'پسندیدن'}</button>
-          <button class="small secondary report-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">گزارش</button>
-          <button class="small danger block-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">مسدودکردن</button>
-        </div>
-      </article>
-    `).join('');
-
-    $('profilesGrid').querySelectorAll('.like-btn').forEach(b=>b.addEventListener('click',()=>sendLike(b.dataset.id,b)));
-    $('profilesGrid').querySelectorAll('.report-btn').forEach(b=>b.addEventListener('click',()=>reportUser(b.dataset.id,b.dataset.name)));
-    $('profilesGrid').querySelectorAll('.block-btn').forEach(b=>b.addEventListener('click',()=>blockUser(b.dataset.id,b.dataset.name)));
+    swipeProfiles=(data||[]).filter(p=>!liked.has(p.id));swipeIndex=0;
+    $('discoverCount').textContent=swipeProfiles.length+' پروفایل جدید';
+    if(!swipeProfiles.length){showStatus('discoverStatus','فعلاً پروفایل جدیدی با این فیلترها پیدا نشد.','');$('profilesGrid').innerHTML='<div class="card" style="text-align:center;padding:30px">💜<p>بعداً دوباره سر بزن یا فیلترها را تغییر بده.</p></div>';return;}
+    renderSwipeCard();
   }
-
-  async function sendLike(receiverId,button) {
-    const {error}=await db.from('likes').insert({sender_id:currentUser.id,receiver_id:receiverId});
-    if(error){
-      alert('ثبت پسند انجام نشد: '+errText(error));
-      return;
-    }
-    button.disabled=true;
-    button.textContent='پسندیده‌ای';
-    await loadMatches();
-    await discover();
-  }
-
   async function getMutualIds() {
     const {data,error}=await db.from('likes').select('sender_id,receiver_id').or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
     if(error) throw error;
@@ -443,283 +304,125 @@
     const received=new Set((data||[]).filter(x=>x.receiver_id===currentUser.id).map(x=>x.sender_id));
     return [...sent].filter(id=>received.has(id));
   }
-
   async function loadMatches() {
     if(!currentUser) return;
     try {
       const ids=await getMutualIds();
-      if(!ids.length){
-        $('matchesList').innerHTML='';
-        showStatus('matchesStatus','هنوز تطابق دوطرفه‌ای نداری.');
-        return;
-      }
+      if(!ids.length){$('matchesList').innerHTML='';showStatus('matchesStatus','هنوز تطابق دوطرفه‌ای نداری.');return;}
       const {data,error}=await db.from('discoverable_profiles').select('id,display_name,age,city,relationship_goal').in('id',ids);
       if(error) throw error;
-
-      $('matchesList').innerHTML=(data||[]).map(p=>`
-        <article class="card">
-          <h3>${esc(p.display_name)}${p.age?`, ${esc(p.age)}`:''}</h3>
-          <p class="profile-meta">${esc(p.city||'')} · ${esc(goalNames[p.relationship_goal]||'')}</p>
-          <button class="small open-chat-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">شروع گفتگو</button>
-        </article>
-      `).join('');
-
+      $('matchesList').innerHTML=(data||[]).map(p=>`<article class="card"><h3>${esc(p.display_name)}${p.age?`, ${esc(p.age)}`:''}</h3><p class="profile-meta">${esc(p.city||'')} · ${esc(goalNames[p.relationship_goal]||'')}</p><button class="small open-chat-btn" data-id="${esc(p.id)}" data-name="${esc(p.display_name)}">شروع گفتگو</button></article>`).join('');
       $('matchesList').querySelectorAll('.open-chat-btn').forEach(b=>b.addEventListener('click',()=>openOrCreateConversation(b.dataset.id,b.dataset.name)));
       hideStatus('matchesStatus');
-    } catch(e) {
-      showStatus('matchesStatus','خطا در دریافت تطابق‌ها: '+errText(e),'error');
-    }
+    } catch(e){showStatus('matchesStatus','خطا در دریافت تطابق‌ها: '+errText(e),'error');}
   }
-
-  function orderedPair(a,b) {
-    return a<b?[a,b]:[b,a];
-  }
-
+  function orderedPair(a,b){return a<b?[a,b]:[b,a];}
   async function openOrCreateConversation(partnerId,partnerName) {
     const [u1,u2]=orderedPair(currentUser.id,partnerId);
     let {data,error}=await db.from('conversations').select('*').eq('user1_id',u1).eq('user2_id',u2).maybeSingle();
-    if(error){
-      showStatus('matchesStatus','خطا در دریافت گفتگو: '+errText(error),'error');
-      return;
-    }
-    if(!data){
-      const result=await db.from('conversations').insert({user1_id:u1,user2_id:u2}).select().single();
-      data=result.data;
-      error=result.error;
-    }
-    if(error){
-      showStatus('matchesStatus','ساخت گفتگو ممکن نشد: '+errText(error),'error');
-      return;
-    }
-    await loadConversations();
-    await openChat(data,partnerName,partnerId);
+    if(error){showStatus('matchesStatus','خطا در دریافت گفتگو: '+errText(error),'error');return;}
+    if(!data){const result=await db.from('conversations').insert({user1_id:u1,user2_id:u2}).select().single();data=result.data;error=result.error;}
+    if(error){showStatus('matchesStatus','ساخت گفتگو ممکن نشد: '+errText(error),'error');return;}
+    await loadConversations(); await openChat(data,partnerName,partnerId);
   }
-
   async function loadConversations() {
     if(!currentUser) return;
     const {data,error}=await db.from('conversations').select('*').or(`user1_id.eq.${currentUser.id},user2_id.eq.${currentUser.id}`).order('created_at',{ascending:false});
-    if(error){
-      $('conversationsList').innerHTML='';
-      showStatus('matchesStatus','گفتگوها بارگذاری نشدند: '+errText(error),'error');
-      return;
-    }
+    if(error){$('conversationsList').innerHTML='';showStatus('matchesStatus','گفتگوها بارگذاری نشدند: '+errText(error),'error');return;}
     const list=data||[];
-    if(!list.length){
-      $('conversationsList').innerHTML='<p class="muted">هنوز گفتگویی نداری. بعد از تطابق دوطرفه می‌توانی گفتگو را شروع کنی.</p>';
-      return;
-    }
+    if(!list.length){$('conversationsList').innerHTML='<p class="muted">هنوز گفتگویی نداری. بعد از تطابق دوطرفه می‌توانی گفتگو را شروع کنی.</p>';return;}
     const partnerIds=list.map(c=>c.user1_id===currentUser.id?c.user2_id:c.user1_id);
     const {data:people,error:peopleError}=await db.from('discoverable_profiles').select('id,display_name').in('id',partnerIds);
-    if(peopleError){
-      showStatus('matchesStatus','نام کاربران گفتگو دریافت نشد: '+errText(peopleError),'error');
-      return;
-    }
+    if(peopleError){showStatus('matchesStatus','نام کاربران گفتگو دریافت نشد: '+errText(peopleError),'error');return;}
     const names=new Map((people||[]).map(p=>[p.id,p.display_name]));
-    $('conversationsList').innerHTML=list.map(c=>{
-      const pid=c.user1_id===currentUser.id?c.user2_id:c.user1_id;
-      return `<div class="chat-item"><span>${esc(names.get(pid)||'کاربر')}</span><button class="small open-existing-chat" data-id="${esc(c.id)}" data-partner="${esc(pid)}" data-name="${esc(names.get(pid)||'کاربر')}">بازکردن</button></div>`;
-    }).join('');
+    $('conversationsList').innerHTML=list.map(c=>{const pid=c.user1_id===currentUser.id?c.user2_id:c.user1_id;return `<div class="chat-item"><span>${esc(names.get(pid)||'کاربر')}</span><button class="small open-existing-chat" data-id="${esc(c.id)}" data-partner="${esc(pid)}" data-name="${esc(names.get(pid)||'کاربر')}">بازکردن</button></div>`;}).join('');
     $('conversationsList').querySelectorAll('.open-existing-chat').forEach(b=>b.addEventListener('click',()=>openChat({id:b.dataset.id},b.dataset.name,b.dataset.partner)));
   }
-
   async function openChat(conversation,name,partnerId) {
-    activeConversation=conversation;
-    activeChatPartner=partnerId;
-    $('chatTitle').textContent='گفتگو با '+name;
-    $('chatPanel').classList.remove('hidden');
-    hideStatus('chatStatus');
+    activeConversation=conversation;activeChatPartner=partnerId;
+    $('chatTitle').textContent='گفتگو با '+name; $('chatPanel').classList.remove('hidden');hideStatus('chatStatus');
     await loadMessages();
-
-    if(messageChannel){
-      await db.removeChannel(messageChannel);
-      messageChannel=null;
-    }
-
-    messageChannel=db.channel('messages-'+conversation.id)
-      .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversation.id},payload=>appendMessage(payload.new))
-      .subscribe();
+    if(messageChannel){await db.removeChannel(messageChannel);messageChannel=null;}
+    messageChannel=db.channel('messages-'+conversation.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversation.id},payload=>appendMessage(payload.new)).subscribe();
   }
-
   function appendMessage(m) {
-    const box=$('messagesBox');
-    if(box.querySelector(`[data-message-id="${m.id}"]`)) return;
-    const div=document.createElement('div');
-    div.className='bubble'+(m.sender_id===currentUser.id?' mine':'');
-    div.dataset.messageId=m.id;
-    const body=document.createElement('div');
-    body.textContent=m.content;
-    const time=document.createElement('time');
-    time.textContent=new Date(m.created_at).toLocaleString('fa-IR');
-    div.append(body,time);
-    box.append(div);
-    box.scrollTop=box.scrollHeight;
+    const box=$('messagesBox');if(box.querySelector(`[data-message-id="${m.id}"]`))return;
+    const div=document.createElement('div');div.className='bubble'+(m.sender_id===currentUser.id?' mine':'');div.dataset.messageId=m.id;
+    const body=document.createElement('div');body.textContent=m.content;
+    const time=document.createElement('time');time.textContent=new Date(m.created_at).toLocaleString('fa-IR');
+    div.append(body,time);box.append(div);box.scrollTop=box.scrollHeight;
   }
-
   async function loadMessages() {
     const {data,error}=await db.from('messages').select('id,conversation_id,sender_id,content,created_at').eq('conversation_id',activeConversation.id).order('created_at',{ascending:true}).limit(200);
-    if(error){
-      showStatus('chatStatus','پیام‌ها بارگذاری نشدند: '+errText(error),'error');
-      return;
-    }
-    $('messagesBox').innerHTML='';
-    (data||[]).forEach(appendMessage);
-    $('messagesBox').scrollTop=$('messagesBox').scrollHeight;
+    if(error){showStatus('chatStatus','پیام‌ها بارگذاری نشدند: '+errText(error),'error');return;}
+    $('messagesBox').innerHTML='';(data||[]).forEach(appendMessage);$('messagesBox').scrollTop=$('messagesBox').scrollHeight;
   }
-
   async function sendMessage(event) {
-    event.preventDefault();
-    if(!activeConversation||!currentUser) return;
-    const content=$('messageInput').value.trim();
-    if(!content) return;
+    event.preventDefault();if(!activeConversation||!currentUser)return;
+    const content=$('messageInput').value.trim();if(!content)return;
     const {error}=await db.from('messages').insert({conversation_id:activeConversation.id,sender_id:currentUser.id,content});
-    if(error){
-      showStatus('chatStatus','ارسال پیام ممکن نشد: '+errText(error),'error');
-      return;
-    }
-    $('messageInput').value='';
-    hideStatus('chatStatus');
-    await loadMessages();
+    if(error){showStatus('chatStatus','ارسال پیام ممکن نشد: '+errText(error),'error');return;}
+    $('messageInput').value='';hideStatus('chatStatus');await loadMessages();
   }
-
   async function blockUser(userId,name) {
-    if(!confirm(`کاربر «${name}» مسدود شود؟`)) return;
+    if(!confirm(`کاربر «${name}» مسدود شود؟`))return;
     const {error}=await db.from('user_blocks').insert({blocker_id:currentUser.id,blocked_id:userId});
-    if(error && !String(error.message).includes('duplicate')){
-      alert('مسدودسازی انجام نشد: '+errText(error));
-      return;
-    }
-    if(activeChatPartner===userId) await closeChat();
+    if(error&& !String(error.message).includes('duplicate')){alert('مسدودسازی انجام نشد: '+errText(error));return;}
+    if(activeChatPartner===userId){closeChat();}
     alert('کاربر مسدود شد. دیگر در فهرست کشف و گفتگوهای قابل‌دسترسی نمایش داده نمی‌شود.');
-    await discover();
-    await loadMatches();
-    await loadConversations();
-    await loadBlocks();
+    await discover();await loadMatches();await loadConversations();await loadBlocks();
   }
-
   async function loadBlocks() {
     const {data,error}=await db.from('user_blocks').select('id,blocker_id,blocked_id,created_at').eq('blocker_id',currentUser.id).order('created_at',{ascending:false});
-    if(error){
-      $('blocksList').innerHTML='<p class="muted">فهرست مسدودشده‌ها در دسترس نیست: '+esc(errText(error))+'</p>';
-      return;
-    }
-    if(!data?.length){
-      $('blocksList').innerHTML='<p class="muted">کاربری را مسدود نکرده‌ای.</p>';
-      return;
-    }
-    const ids=data.map(x=>x.blocked_id);
-    const {data:people}=await db.from('profiles').select('id,display_name').in('id',ids);
+    if(error){$('blocksList').innerHTML='<p class="muted">فهرست مسدودشده‌ها در دسترس نیست: '+esc(errText(error))+'</p>';return;}
+    if(!data?.length){$('blocksList').innerHTML='<p class="muted">کاربری را مسدود نکرده‌ای.</p>';return;}
+    const ids=data.map(x=>x.blocked_id);const {data:people}=await db.from('profiles').select('id,display_name').in('id',ids);
     const names=new Map((people||[]).map(p=>[p.id,p.display_name]));
-    $('blocksList').innerHTML=data.map(b=>`
-      <div class="chat-item">
-        <span>${esc(names.get(b.blocked_id)||'کاربر')}</span>
-        <button class="small secondary unblock-btn" data-id="${esc(b.blocked_id)}">رفع مسدودی</button>
-      </div>
-    `).join('');
+    $('blocksList').innerHTML=data.map(b=>`<div class="chat-item"><span>${esc(names.get(b.blocked_id)||'کاربر')}</span><button class="small secondary unblock-btn" data-id="${esc(b.blocked_id)}">رفع مسدودی</button></div>`).join('');
     $('blocksList').querySelectorAll('.unblock-btn').forEach(b=>b.addEventListener('click',()=>unblockUser(b.dataset.id)));
   }
-
   async function unblockUser(userId) {
     const {error}=await db.from('user_blocks').delete().eq('blocker_id',currentUser.id).eq('blocked_id',userId);
-    if(error){
-      alert('رفع مسدودی انجام نشد: '+errText(error));
-      return;
-    }
-    await loadBlocks();
-    await discover();
+    if(error){alert('رفع مسدودی انجام نشد: '+errText(error));return;}
+    await loadBlocks();await discover();
   }
-
   async function reportUser(userId,name) {
     const reason=prompt(`دلیل گزارش کاربر «${name}» را بنویس (مثلاً مزاحمت، جعل هویت، محتوای نامناسب):`);
-    if(!reason||!reason.trim()) return;
+    if(!reason||!reason.trim())return;
     const details=prompt('توضیحات تکمیلی (اختیاری):')||null;
     const {error}=await db.from('user_reports').insert({reporter_id:currentUser.id,reported_user_id:userId,reason:reason.trim(),details});
-    if(error){
-      alert('گزارش ثبت نشد: '+errText(error)+'\nممکن است مجوزهای جدول گزارش هنوز تنظیم نشده باشد.');
-      return;
-    }
+    if(error){alert('گزارش ثبت نشد: '+errText(error)+'\nممکن است مجوزهای جدول گزارش هنوز تنظیم نشده باشد.');return;}
     alert('گزارش ثبت شد. ممنون که به امن‌تر شدن فضا کمک می‌کنی.');
   }
+  async function closeChat(){if(messageChannel){await db.removeChannel(messageChannel);messageChannel=null;}activeConversation=null;activeChatPartner=null;$('chatPanel').classList.add('hidden');}
 
-  async function closeChat() {
-    if(messageChannel){
-      await db.removeChannel(messageChannel);
-      messageChannel=null;
-    }
-    activeConversation=null;
-    activeChatPartner=null;
-    $('chatPanel').classList.add('hidden');
-  }
-
-  // ارسال گزارش باگ و پیشنهاد عمومی؛ نیازی به ورود کاربر ندارد
-  async function submitBetaFeedback(event) {
+  $('bottomNav').querySelectorAll('button[data-view]').forEach(button=>button.addEventListener('click',()=>{
+    const target=button.dataset.view;
+    document.querySelectorAll('#appSection>.section').forEach(section=>section.classList.toggle('active-view',section.id===target));
+    $('bottomNav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));
+    if(target==='discoverSection'&&!swipeProfiles.length)discover();
+    if(target==='matchesSection')loadMatches();
+    if(target==='chatsSection')loadConversations();
+    if(target==='blocksSection')loadBlocks();
+  }));
+  $('betaFeedbackForm').addEventListener('submit',async event=>{
     event.preventDefault();
-
-    const category=$('feedbackCategory').value;
-    const device=$('feedbackDevice').value;
-    const description=$('feedbackDescription').value.trim();
-    const contactEmail=$('feedbackEmail').value.trim()||null;
-
-    if(description.length<10 || description.length>2000){
-      showStatus('feedbackStatus','توضیحات باید حداقل ۱۰ و حداکثر ۲۰۰۰ نویسه باشد.','error');
-      return;
-    }
-
-    $('feedbackSubmitBtn').disabled=true;
-    $('feedbackSubmitBtn').textContent='در حال ارسال...';
-    hideStatus('feedbackStatus');
-
-    try {
-      const {error}=await db.from('beta_feedback').insert({
-        category,
-        device,
-        description,
-        contact_email:contactEmail
-      });
-
-      if(error) throw error;
-
-      $('betaFeedbackForm').reset();
-      showStatus('feedbackStatus','بازخوردت با موفقیت ثبت شد. ممنون از همراهی تو.','success');
-
-    } catch(error) {
-      console.error('Beta feedback error:',error);
-      showStatus('feedbackStatus','ثبت بازخورد انجام نشد: '+errText(error),'error');
-    } finally {
-      $('feedbackSubmitBtn').disabled=false;
-      $('feedbackSubmitBtn').textContent='ارسال بازخورد';
-    }
-  }
-
-  $('signupBtn').addEventListener('click',signUp);
-  $('loginBtn').addEventListener('click',signIn);
-  $('resetBtn').addEventListener('click',resetPassword);
+    const button=$('betaFeedbackForm').querySelector('button[type="submit"]');
+    button.disabled=true;hideStatus('betaFeedbackStatus');
+    const payload={category:$('feedbackCategory').value,device:$('feedbackDevice').value,description:$('feedbackDescription').value.trim(),contact_email:$('feedbackEmail').value.trim()||null};
+    const {error}=await db.from('beta_feedback').insert(payload);
+    button.disabled=false;
+    if(error){showStatus('betaFeedbackStatus','ارسال انجام نشد. لطفاً کمی بعد دوباره تلاش کن.','error');console.error(error);return;}
+    $('betaFeedbackForm').reset();showStatus('betaFeedbackStatus','ممنون! بازخوردت با موفقیت ثبت شد.','success');
+  });
+  $('signupBtn').addEventListener('click',signUp);$('loginBtn').addEventListener('click',signIn);$('resetBtn').addEventListener('click',resetPassword);
   $('logoutBtn').addEventListener('click',async()=>{await closeChat();await db.auth.signOut();});
-  $('profileForm').addEventListener('submit',saveProfile);
-  $('discoverBtn').addEventListener('click',discover);
-  $('messageForm').addEventListener('submit',sendMessage);
-  $('closeChatBtn').addEventListener('click',closeChat);
+  $('profileForm').addEventListener('submit',saveProfile);$('discoverBtn').addEventListener('click',discover);
+  $('messageForm').addEventListener('submit',sendMessage);$('closeChatBtn').addEventListener('click',closeChat);
   $('refreshBlocksBtn').addEventListener('click',loadBlocks);
-  $('betaFeedbackForm').addEventListener('submit',submitBetaFeedback);
-
   $('yearNow').textContent=new Date().getFullYear();
-
-  db.auth.onAuthStateChange((_event,session)=>{
-    setLoggedIn(session?.user||null);
-    if(session?.user){
-      setTimeout(refreshAll,0);
-    } else {
-      myProfile=null;
-      $('profilesGrid').innerHTML='';
-      $('matchesList').innerHTML='';
-      $('conversationsList').innerHTML='';
-      $('blocksList').innerHTML='';
-    }
-  });
-
-  db.auth.getSession().then(({data})=>{
-    setLoggedIn(data.session?.user||null);
-    if(data.session?.user) refreshAll();
-  });
+  db.auth.onAuthStateChange((_event,session)=>{setLoggedIn(session?.user||null);if(session?.user){setTimeout(refreshAll,0);}else{myProfile=null;$('profilesGrid').innerHTML='';$('matchesList').innerHTML='';$('conversationsList').innerHTML='';$('blocksList').innerHTML='';}});
+  db.auth.getSession().then(({data})=>{setLoggedIn(data.session?.user||null);if(data.session?.user)refreshAll();});
 })();
 </script>
 </body>
